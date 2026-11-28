@@ -7,6 +7,8 @@ Personal site for Albert Rinehart. Plain HTML, CSS and JavaScript with no build 
 ```
 index.html                     Home: Read / Index views (click anywhere to toggle)
 mise/index.html                Mise project page
+dock/index.html                Dock project page
+assets/dock.js                 Dock page: plays the intro clip while on screen, with Pause/Play
 assets/styles.css              All styles
 assets/main.js                 Toggle + renders rides from data/rides.json
 assets/powered-by-strava.svg   Official Strava attribution logo (add it, see below)
@@ -27,6 +29,7 @@ Then open http://localhost:8000. (Opening index.html directly won't load the rid
 ## Placeholders to fill before launch
 
 - `mise/index.html`: Budget, Accounts and Reports screenshots in every Mise theme, in `assets/mise/` as `<theme>-<screen>.jpg` (720×1566, captured from the iOS Simulator with demo data). Tapping the phones cycles through the themes (`assets/mise.js`).
+- `dock/index.html`: shots 01 (Home, light), 02 (typing an NYC address) and 07 (a 5–10 s search → result recording), the WebM of the intro clip, the "What's next" paragraph, and a Get Dock link (commented out). Media goes in `assets/dock/`: screenshots at 720×1566 as AVIF plus a JPEG fallback, video as H.264 MP4 (and WebM) with a JPEG poster.
 
 ## Ride stats
 

@@ -309,3 +309,63 @@ body:not(.index) .view-index { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html, body { transition: none; }
 }
+
+/* Dock page */
+.dock-main { display: flex; flex-direction: column; gap: 72px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.shot { flex: 1 1 240px; max-width: 340px; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.shot .screen { flex: none; width: 100%; max-width: none; }
+.shot figcaption, .icons figcaption {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.screens.pair { justify-content: flex-start; }
+.screen picture { display: contents; }
+.screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.screen.is-dark { background: #0E0B0F; }
+.screen.placeholder { padding: 24px; text-align: center; line-height: 1.6; border-style: dashed; }
+.video-toggle {
+  display: block;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  cursor: pointer;
+}
+.video-toggle:hover { opacity: 0.6; }
+.features { font-size: 20px; line-height: 1.45; }
+.step { display: inline-block; width: 3ch; font-size: 12px; }
+.subhead { margin: 40px 0 12px; }
+.small-prose { font-size: 19px; line-height: 1.5; color: var(--soft); max-width: 720px; }
+.small-prose p { margin: 0 0 14px; }
+.formula { font-family: var(--mono); font-size: 14px; color: var(--fg); }
+.penalty {
+  border-collapse: collapse;
+  margin: 0 0 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg);
+}
+.penalty th, .penalty td { padding: 8px 18px 8px 0; text-align: left; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.penalty thead th { color: var(--muted); }
+.penalty th[scope="row"] { color: var(--muted); }
+.icons { display: flex; flex-wrap: wrap; gap: 24px 32px; }
+.icons figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.icons img { display: block; width: 112px; height: 112px; border-radius: 22.5%; }
+.placeholder-text { color: var(--muted); font-style: italic; }
+.note { margin: 0; max-width: 640px; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .dock-main { gap: 48px; }
+  .penalty th, .penalty td { padding-right: 10px; }
+}
