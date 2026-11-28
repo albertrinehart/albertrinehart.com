@@ -328,7 +328,6 @@ body:not(.index) .view-index { display: none; }
 .screen picture { display: contents; }
 .screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .screen.is-dark { background: #0E0B0F; }
-.screen.placeholder { padding: 24px; text-align: center; line-height: 1.6; border-style: dashed; }
 .video-toggle {
   display: block;
   min-height: 44px;
@@ -362,7 +361,6 @@ body:not(.index) .view-index { display: none; }
 .icons { display: flex; flex-wrap: wrap; gap: 24px 32px; }
 .icons figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .icons img { display: block; width: 112px; height: 112px; border-radius: 22.5%; }
-.placeholder-text { color: var(--muted); font-style: italic; }
 .note { margin: 0; max-width: 640px; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--muted); }
 
 @media (max-width: 640px) {

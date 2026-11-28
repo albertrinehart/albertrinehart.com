@@ -77,9 +77,14 @@
           <figcaption>The closer station has 1 dock. Dock skips it and says so.</figcaption>
         </figure>
         <figure class="shot">
-          <!-- Placeholder: shot 01, Home, light. Replace this div with a .screen holding a <picture> like the one beside it. -->
-          <div class="screen placeholder" role="img" aria-label="Placeholder for the Home screen">Placeholder · 01<br>Home, light</div>
-          <figcaption>Home: one question, and your saved places with live counts.</figcaption>
+          <div class="screen">
+            <picture>
+              <source srcset="/assets/dock/home-light.avif" type="image/avif">
+              <img src="/assets/dock/home-light.jpg" width="720" height="1566" decoding="async"
+                   alt="Dock’s Home screen: “Where are you riding?” above a search field, Home and Work slots under Saved, and two recent places with live counts: Brooklyn Bridge Park, 20 open docks at Columbia Heights & Cranberry St, a 6-minute walk, and Washington Square Park, 13 at University Pl & E 8 St, a 5-minute walk.">
+            </picture>
+          </div>
+          <figcaption>Home: one question, and your places with live counts.</figcaption>
         </figure>
       </section>
 
@@ -119,14 +124,29 @@
 
       <section class="screens pair" aria-label="More screens">
         <figure class="shot">
-          <!-- Placeholder: shot 02, typing an NYC address. -->
-          <div class="screen placeholder" role="img" aria-label="Placeholder for typing an address">Placeholder · 02<br>Typing an NYC address</div>
+          <div class="screen">
+            <picture>
+              <source srcset="/assets/dock/search-light.avif" type="image/avif">
+              <img src="/assets/dock/search-light.jpg" width="720" height="1566" loading="lazy" decoding="async"
+                   alt="Typing Washington Square Park into Dock’s search. Every suggestion is in Manhattan: Washington Square Park, Washington Square Arch and Washington Square Village, with New York addresses.">
+            </picture>
+          </div>
           <figcaption>Suggestions outside New York City never appear.</figcaption>
         </figure>
         <figure class="shot">
-          <!-- Placeholder: shot 07, a 5–10 s recording of search → result. Use the same <video> markup as the intro above. -->
-          <div class="screen placeholder" role="img" aria-label="Placeholder for a recording of search to result">Placeholder · 07<br>Recording: search → result</div>
-          <figcaption>Search to answer, start to finish.</figcaption>
+          <div class="screen">
+            <video muted loop playsinline preload="none" width="720" height="1566"
+                   poster="/assets/dock/flow-poster.jpg" data-autoplay
+                   aria-label="A search in Dock, start to finish. Grand Central Terminal is typed into search and picked from the suggestions. The result: Park Ave & E 42 St, 53 open docks, a 2-minute walk, with Park Ave & E 41 St and E 43 St & Madison Ave as backups.">
+              <!-- Placeholder: add the WebM above the MP4 once it's encoded (see README).
+              <source src="/assets/dock/flow.webm" type="video/webm"> -->
+              <source src="/assets/dock/flow.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            Search to answer, start to finish.
+            <button type="button" class="video-toggle" aria-pressed="false" hidden>Play</button>
+          </figcaption>
         </figure>
       </section>
 
@@ -160,7 +180,7 @@
             <picture>
               <source srcset="/assets/dock/result-light.avif" type="image/avif">
               <img src="/assets/dock/result-light.jpg" width="720" height="1566" loading="lazy" decoding="async"
-                   alt="Dock’s result for Brooklyn Bridge Park in light mode: Cadman Plaza E & Red Cross Pl, 14 open docks, an 11-minute walk. Also nearby: Old Fulton St, a 4-minute walk with only 1 left, and Montague St & Hicks St, 10 docks, a 15-minute walk.">
+                   alt="Dock’s result for Brooklyn Bridge Park in light mode: Columbia Heights & Cranberry St, 20 open docks, a 6-minute walk. Also nearby: Dock St & Front St, a 6-minute walk with only 4 left, and Henry St & Middagh St, 8 docks, an 8-minute walk.">
             </picture>
           </div>
           <figcaption>Light</figcaption>
@@ -216,14 +236,6 @@
           <!-- Draft, inferred from the commit history. Albert to confirm or rewrite. -->
           <p>Straight lines lie in this city. Across the East River, a straight-line guess made a 32-minute walk look like 11, so the wider search now trusts only real walking times.</p>
           <p>The first penalty, 2 minutes per missing dock, was too gentle in crowded areas. The steeper table sends riders to real room.</p>
-        </div>
-      </section>
-
-      <section class="row-section">
-        <h2 class="label" style="padding-top: 10px">What’s next</h2>
-        <div class="rows prose">
-          <!-- Placeholder: Albert to write. -->
-          <p class="placeholder-text">[Placeholder: what’s next for Dock, in one or two sentences.]</p>
         </div>
       </section>
 
