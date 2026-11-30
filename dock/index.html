@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dock — Albert Rinehart</title>
-  <meta name="description" content="Dock is an iPhone app by Albert Rinehart for Citi Bike riders in New York City. Tell it where you’re riding and it tells you which station will have room for your bike.">
+  <meta name="description" content="Dock is an iPhone app by Albert Rinehart for Citi Bike riders in New York City: the closest dock with room, for wherever you’re riding.">
   <meta property="og:title" content="Dock — Albert Rinehart">
   <meta property="og:url" content="https://albertrinehart.com/dock/">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://albertrinehart.com/dock/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
   <script src="/assets/dock.js" defer></script>
 </head>
@@ -32,60 +32,12 @@
       <a class="mono muted" href="/" style="font-size: 13px; text-decoration: none; min-height: 44px; display: flex; align-items: center">← All work</a>
     </header>
 
-    <main class="dock-main">
+    <main class="dock-main walls-light">
 
       <section class="project-hero">
-        <span class="label" style="margin: 0">Project · 2026 · In progress</span>
+        <span class="label" style="margin: 0">Project · 2026 · In development</span>
         <h1 class="project-title">Dock</h1>
-        <p class="project-sub">Tell it where you’re riding. It tells you which Citi Bike station will have room for your bike.</p>
-        <!-- Placeholder: add when there's a link.
-        <p class="mono" style="margin: 0; font-size: 13px"><a href="APP_STORE_OR_TESTFLIGHT_URL">Get Dock</a></p>
-        -->
-      </section>
-
-      <section class="overview" aria-label="Overview">
-        <div><span class="label" style="margin: 0">Role</span><span class="value">Product, design and development</span></div>
-        <div><span class="label" style="margin: 0">Platform</span><span class="value">iPhone, iOS 18</span></div>
-        <div><span class="label" style="margin: 0">Built with</span><span class="value">Swift, SwiftUI, MapKit</span></div>
-        <div><span class="label" style="margin: 0">Status</span><span class="value">In progress</span></div>
-      </section>
-
-      <section class="screens" aria-label="Screens">
-        <figure class="shot">
-          <div class="screen">
-            <video muted loop playsinline preload="none" width="720" height="1566"
-                   poster="/assets/dock/intro-poster.jpg" data-autoplay
-                   aria-label="Dock’s intro. A search field types Magnolia Bakery. Three station pins count up to 12, 3 and 20 open docks; the 3-minute station with 12 wins a green check. Then a live count ticks down from 20 to 18 at Old Fulton St.">
-              <!-- Placeholder: add the WebM above the MP4 once it's encoded (see README).
-              <source src="/assets/dock/intro.webm" type="video/webm"> -->
-              <source src="/assets/dock/intro.mp4" type="video/mp4">
-            </video>
-          </div>
-          <figcaption>
-            From the app’s intro: search, rank, live count.
-            <button type="button" class="video-toggle" aria-pressed="false" hidden>Play</button>
-          </figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="screen">
-            <picture>
-              <source srcset="/assets/dock/result-skip-light.avif" type="image/avif">
-              <img src="/assets/dock/result-skip-light.jpg" width="720" height="1566" decoding="async"
-                   alt="Dock’s result for Supreme: Suffolk St & Delancey St, 23 open docks, a 13-minute walk, with a Get directions button. Also nearby: Kenmare St & Elizabeth St, a 3-minute walk with only 1 left, and Stanton St & Norfolk St, 20 docks, a 13-minute walk.">
-            </picture>
-          </div>
-          <figcaption>The closer station has 1 dock. Dock skips it and says so.</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="screen">
-            <picture>
-              <source srcset="/assets/dock/home-light.avif" type="image/avif">
-              <img src="/assets/dock/home-light.jpg" width="720" height="1566" decoding="async"
-                   alt="Dock’s Home screen: “Where are you riding?” above a search field, Home and Work slots under Saved, and two recent places with live counts: Brooklyn Bridge Park, 20 open docks at Columbia Heights & Cranberry St, a 6-minute walk, and Washington Square Park, 13 at University Pl & E 8 St, a 5-minute walk.">
-            </picture>
-          </div>
-          <figcaption>Home: one question, and your places with live counts.</figcaption>
-        </figure>
+        <p class="project-sub">The closest Citi Bike dock with room, for wherever you’re riding.</p>
       </section>
 
       <section class="row-section">
@@ -97,104 +49,299 @@
         </div>
       </section>
 
+      <section class="answer" aria-label="The answer">
+        <figure class="shot">
+          <div class="screen">
+            <picture>
+              <img src="/assets/dock/via-carota-720.jpg" srcset="/assets/dock/via-carota-360.jpg 360w, /assets/dock/via-carota-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" loading="lazy" decoding="async"
+                   alt="Dock’s result for Via Carota: 7 Ave S &amp; Bleecker St, 12 open docks, a 3-minute walk, with a Get directions button. Also nearby: W 4 St &amp; 7 Ave S, a 2-minute walk on an amber pin, “Only 1 left,” and Perry St &amp; Bleecker St, 15 docks, a 5-minute walk.">
+            </picture>
+          </div>
+          <figcaption>Dinner at Via Carota. The closest station has 1 dock left, so Dock sends you around the corner.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Light by default. Tap a phone (or the label) to switch; dark spreads out in a circle from the Dock mark. -->
+      <div class="screens-block hero-screens">
+        <button type="button" class="label theme-toggle mode-toggle" aria-pressed="false" hidden><span class="mode-name" aria-live="polite">Light</span> · Tap to switch</button>
+        <section class="screens pair" aria-label="Home and Result screens">
+          <div class="screen">
+            <picture>
+              <img src="/assets/dock/home-light-720.jpg" srcset="/assets/dock/home-light-360.jpg 360w, /assets/dock/home-light-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async" fetchpriority="high"
+                   alt="Dock’s Home screen in light mode: “Where are you riding?” above a search field. Saved: Home, 14 open docks at Carroll St &amp; 6 Ave, a 3-minute walk; Work, 47 at Broadway &amp; W 51 St; Vital, 23 at N 15 St &amp; Wythe Ave; W 4th St Courts, an amber pin showing 3 at Carmine St &amp; 6 Ave, a 2-minute walk. Recent: Via Carota with 12, Brooklyn Bridge Park with 20, Georgie’s with 14.">
+            </picture>
+            <div class="dark-layer" aria-hidden="true">
+              <picture>
+                <img src="/assets/dock/home-dark-720.jpg" srcset="/assets/dock/home-dark-360.jpg 360w, /assets/dock/home-dark-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
+                     alt="The same Home screen in dark mode: white text on near-black cards, with the same blue count pins and the W 4th St Courts’ amber 3.">
+              </picture>
+            </div>
+          </div>
+          <div class="screen">
+            <picture>
+              <img src="/assets/dock/result-light-720.jpg" srcset="/assets/dock/result-light-360.jpg 360w, /assets/dock/result-light-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
+                   alt="Dock’s result for Brooklyn Bridge Park in light mode: Old Fulton St, 20 open docks, a 4-minute walk, with a Get directions button. Also nearby: Columbia Heights &amp; Cranberry St, a 3-minute walk with only 2 left, and Dock St &amp; Front St, 16 docks, a 6-minute walk.">
+            </picture>
+            <div class="dark-layer" aria-hidden="true">
+              <picture>
+                <img src="/assets/dock/result-dark-720.jpg" srcset="/assets/dock/result-dark-360.jpg 360w, /assets/dock/result-dark-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
+                     alt="The same Brooklyn Bridge Park result in dark mode: Old Fulton St, 20 open docks, with a white Get directions button, and Columbia Heights &amp; Cranberry St on an amber pin with only 2 left.">
+              </picture>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="overview" aria-label="Overview">
+        <div><span class="label" style="margin: 0">Role</span><span class="value">Product, design and development</span></div>
+        <div><span class="label" style="margin: 0">Platform</span><span class="value">iPhone</span></div>
+        <div><span class="label" style="margin: 0">Built with</span><span class="value">Swift, SwiftUI</span></div>
+        <div><span class="label" style="margin: 0">Status</span><span class="value">In development</span></div>
+      </section>
+
       <section class="row-section">
         <h2 class="label">How it works</h2>
         <div class="rows">
           <div class="features">
-            <div class="feature"><span><span class="mono muted step">01</span>Where to</span><span>Type a destination. Search only returns places in the five boroughs.</span></div>
-            <div class="feature"><span><span class="mono muted step">02</span>Live counts</span><span>Dock reads the open docks at every nearby station from Citi Bike’s public feed.</span></div>
-            <div class="feature"><span><span class="mono muted step">03</span>Real walks</span><span>Apple Maps gives the walking time from each station to the door, not a straight line.</span></div>
-            <div class="feature"><span><span class="mono muted step">04</span>One answer</span><span>The best station, its open docks and the walk, with two backups below.</span></div>
+            <div class="feature"><span><span class="mono muted step">01</span>Where to</span><span>Type where you’re going. Dock covers New York City addresses only. It shows the best station to dock at, plus two backups.</span></div>
+            <div class="feature"><span><span class="mono muted step">02</span>Room, then distance</span><span>Best means the closest station with real room, using actual walking times from Apple Maps, not a straight line.</span></div>
+            <div class="feature"><span><span class="mono muted step">03</span>Nearly full is far</span><span>A nearly full station counts as a longer walk, so Dock won’t send you somewhere that will be full when you arrive. In crowded areas it searches further out until it finds room.</span></div>
+            <div class="feature"><span><span class="mono muted step">04</span>Live counts</span><span>Counts come from Citi Bike’s public feed and refresh while you look. Stations filling up are flagged: “Only 3 left.”</span></div>
           </div>
-
-          <h3 class="label subhead">Under the hood</h3>
-          <div class="small-prose">
-            <p>Each station gets a walk cost: walking minutes, plus a penalty when it’s nearly full. The lowest cost wins.</p>
-            <p class="formula">walk cost = walk minutes + penalty</p>
-            <table class="penalty">
-              <caption class="sr-only">Low-dock penalty by open docks</caption>
-              <thead><tr><th scope="col">Open docks</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5+</th></tr></thead>
-              <tbody><tr><th scope="row">Penalty (min)</th><td>+12</td><td>+8</td><td>+5</td><td>+2</td><td>0</td></tr></tbody>
-            </table>
-            <p>So the closest station wins unless it’s nearly full. Near Supreme, Kenmare St &amp; Elizabeth St is 3 minutes away with 1 dock: 3 + 12 = 15. Suffolk St &amp; Delancey St is 13 minutes away with 23: 13. Dock sends you to Suffolk St and lists Kenmare St first among the backups, flagged “Only 1 left,” in case you want to gamble.</p>
-            <p>Costs within half a minute count as a tie, and more docks wins. Full stations are left out. If none of the 8 nearest stations within 1,200 m has 5 open docks, the search widens to 2 km, looking only at stations with room.</p>
-          </div>
+          <table class="penalty">
+            <caption class="label">Added to the walk</caption>
+            <thead><tr><th scope="col">Open docks</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+            <tbody><tr><th scope="row">Minutes</th><td>+12</td><td>+8</td><td>+5</td><td>+2</td></tr></tbody>
+          </table>
         </div>
       </section>
 
-      <section class="screens pair" aria-label="More screens">
+      <section class="row-section">
+        <h2 class="label" style="padding-top: 10px">Design</h2>
+        <div class="rows prose">
+          <p>The look takes after New York’s transit apps: clean and glanceable. Big numbers, P-for-parking pins, one clear answer.</p>
+          <p>Light and dark mode. Tap the Dock logo to switch, and the new look spreads out in a circle from it.</p>
+          <p>The intro acts out the app: it finds a dock, then saves “Olivia’s Apartment.”</p>
+        </div>
+      </section>
+
+      <section class="screens" aria-label="Design">
         <figure class="shot">
           <div class="screen">
             <picture>
-              <source srcset="/assets/dock/search-light.avif" type="image/avif">
-              <img src="/assets/dock/search-light.jpg" width="720" height="1566" loading="lazy" decoding="async"
-                   alt="Typing Washington Square Park into Dock’s search. Every suggestion is in Manhattan: Washington Square Park, Washington Square Arch and Washington Square Village, with New York addresses.">
+              <img src="/assets/dock/result-normal-720.jpg" srcset="/assets/dock/result-normal-360.jpg 360w, /assets/dock/result-normal-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 260px" width="720" height="1565" loading="lazy" decoding="async"
+                   alt="Dock’s result for Union Square Greenmarket: E 17 St &amp; Broadway, 31 open docks, a 1-minute walk, with Get directions and “Opens in Apple Maps.” Also nearby: Broadway &amp; E 19 St, 12 docks, a 3-minute walk, and E 16 St &amp; 5 Ave, 8 docks, a 4-minute walk.">
             </picture>
           </div>
-          <figcaption>Suggestions outside New York City never appear.</figcaption>
+          <figcaption>One answer, two backups.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="screen">
+            <picture>
+              <img src="/assets/dock/result-filling-720.jpg" srcset="/assets/dock/result-filling-360.jpg 360w, /assets/dock/result-filling-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 260px" width="720" height="1565" loading="lazy" decoding="async"
+                   alt="Dock’s result for McCarren Park: Driggs Ave &amp; Lorimer St, 11 open docks, a 3-minute walk. Also nearby: Driggs Ave &amp; N 12 St, a 2-minute walk on an amber pin, “Only 2 left,” and Manhattan Ave &amp; Leonard St, 17 docks, a 5-minute walk.">
+            </picture>
+          </div>
+          <figcaption>The closer station has 2 docks left. Dock flags it and sends you to one with room.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="screen">
+            <picture>
+              <img src="/assets/dock/saved-720.jpg" srcset="/assets/dock/saved-360.jpg 360w, /assets/dock/saved-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 260px" width="720" height="1565" loading="lazy" decoding="async"
+                   alt="Saved places on Dock’s Home screen without Dock Plus: Home, 14 at Carroll St &amp; 6 Ave; Work, 47 at Broadway &amp; W 51 St; Vital, 23 at N 15 St &amp; Wythe Ave. Two more places, Olivia’s Apartment with a heart and W 4th St Courts with a basketball, show a lock and “Unlock with Dock Plus.” Recent: Via Carota with 12, Brooklyn Bridge Park with 20.">
+            </picture>
+          </div>
+          <figcaption>Saved places, each with its live count. One is free; Dock Plus unlocks the rest.</figcaption>
         </figure>
         <figure class="shot">
           <div class="screen">
             <video muted loop playsinline preload="none" width="720" height="1566"
-                   poster="/assets/dock/flow-poster.jpg" data-autoplay
-                   aria-label="A search in Dock, start to finish. Grand Central Terminal is typed into search and picked from the suggestions. The result: Park Ave & E 42 St, 53 open docks, a 2-minute walk, with Park Ave & E 41 St and E 43 St & Madison Ave as backups.">
-              <!-- Placeholder: add the WebM above the MP4 once it's encoded (see README).
-              <source src="/assets/dock/flow.webm" type="video/webm"> -->
-              <source src="/assets/dock/flow.mp4" type="video/mp4">
+                   poster="/assets/dock/onboarding-poster.jpg" data-autoplay
+                   aria-label="Dock’s intro. A search field types Magnolia Bakery. Three station pins count up to 12, 3 and 20; the 3-minute station with 12 docks wins a green check. A live count ticks down from 20 to 18 at Old Fulton St. Then a place is added: the address 158 N 7th St and the name Olivia’s Apartment are typed in, the heart icon is picked, and the new row’s pin counts up to 14.">
+              <source src="/assets/dock/onboarding.mp4" type="video/mp4">
             </video>
           </div>
           <figcaption>
-            Search to answer, start to finish.
+            From the intro: find a dock, save a place.
             <button type="button" class="video-toggle" aria-pressed="false" hidden>Play</button>
           </figcaption>
         </figure>
       </section>
 
       <section class="row-section">
-        <h2 class="label">Constraints</h2>
+        <h2 class="label">Dock Plus</h2>
         <div class="rows">
           <div class="features">
-            <div class="feature"><span>Apple Maps limits</span><span>Apple Maps throttles at about 50 requests a minute. Dock spends at most 45, keeps 18 for the result screen, and saves every walk so a refresh never asks twice.</span></div>
-            <div class="feature"><span>No backend</span><span>No server, accounts or analytics. The only network calls are Citi Bike’s feed and Apple Maps. Saved places stay on the phone.</span></div>
-            <div class="feature"><span>New York City only</span><span>Search stays inside the five boroughs. A spot more than 1,200 m from any station gets “Dock doesn’t cover this spot yet.”</span></div>
-            <div class="feature"><span>Fresh, not frantic</span><span>Counts refresh only when the feed says new numbers are ready, and never more than every 30 seconds.</span></div>
+            <div class="feature"><span>Widgets</span><span>Home and Lock Screen widgets for your saved places.</span></div>
+            <div class="feature"><span>Saved places</span><span>As many as you like. Free covers Home, Work and one more.</span></div>
+            <div class="feature"><span>Live while riding</span><span>The dock count on the Lock Screen and in the Dynamic Island, with a nudge to switch if your station fills up.</span></div>
+            <div class="feature"><span>NYC themes</span><span>Subway, Taxi, Coney Island and Central Park.</span></div>
+            <div class="feature"><span>One purchase</span><span>Pay once. No subscription.</span></div>
           </div>
+        </div>
+      </section>
+
+      <section class="showcase-block" aria-labelledby="widgets-label">
+        <h2 class="label" id="widgets-label">Widgets</h2>
+        <p class="showcase-caption">Your dock, without opening the app.</p>
+        <div class="screens-block widget-screens">
+          <button type="button" class="label theme-toggle mode-toggle" aria-pressed="false" hidden><span class="mode-name" aria-live="polite">Light</span> · Tap to switch</button>
+          <div class="screens pair">
+            <figure class="shot">
+              <div class="screen dw dw-home" role="img" aria-label="An iPhone Home Screen with two Dock widgets among plain app squares. Small: Home, 14 open docks at Carroll St &amp; 6 Ave, a 3-minute walk. Medium: Vital, 23 at N 15 St &amp; Wythe Ave, a 2-minute walk, and W 4th St Courts, 3 on an amber pin at Carmine St &amp; 6 Ave, a 2-minute walk. Every few seconds one count ticks by one.">
+                <div class="dw-inner" aria-hidden="true">
+                  <div class="dw-status"><span>9:41</span><span class="dw-icons"><i></i><i></i><i></i></span></div>
+                  <div class="dw-grid">
+                    <div class="dw-widget dw-small">
+                      <span class="dw-place">Home</span>
+                      <span class="dw-pin"><span class="dw-p">P</span><span class="roll" data-roll="14">14</span></span>
+                      <span class="dw-station">Carroll St &amp; 6 Ave</span>
+                      <span class="dw-walk">3 min walk</span>
+                      <span class="dw-updated">Updated 9:41</span>
+                    </div>
+                    <span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span>
+                    <div class="dw-widget dw-medium">
+                      <div class="dw-col">
+                        <span class="dw-place">Vital</span>
+                        <span class="dw-pin"><span class="dw-p">P</span><span class="roll" data-roll="23">23</span></span>
+                        <span class="dw-station">N 15 St &amp; Wythe Ave</span>
+                        <span class="dw-walk">2 min walk</span>
+                      </div>
+                      <div class="dw-col">
+                        <span class="dw-place">W 4th St Courts</span>
+                        <span class="dw-pin is-low"><span class="dw-p">P</span><span class="roll" data-roll="3">3</span></span>
+                        <span class="dw-station">Carmine St &amp; 6 Ave</span>
+                        <span class="dw-walk">2 min walk</span>
+                      </div>
+                    </div>
+                    <span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span>
+                  </div>
+                  <div class="dw-dock"><span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span><span class="dw-app"></span></div>
+                </div>
+              </div>
+              <figcaption>Home Screen: small and medium.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="screen dw dw-lock" role="img" aria-label="An iPhone Lock Screen at 9:41 with two Dock widgets under the clock. Rectangular: Work, Broadway &amp; W 51 St, 47 open docks, a 2-minute walk. Circular: a P with 14 inside a ring, for Home. Every few seconds one count ticks by one.">
+                <div class="dw-inner" aria-hidden="true">
+                  <div class="dw-status"><span></span><span class="dw-icons"><i></i><i></i><i></i></span></div>
+                  <div class="dw-date">Sunday, November 29</div>
+                  <div class="dw-clock">9:41</div>
+                  <div class="dw-lockrow">
+                    <div class="dw-rect">
+                      <span class="dw-rect-title">Work · Broadway &amp; W 51 St</span>
+                      <span class="dw-rect-line"><span class="dw-p-mini">P</span><span class="roll" data-roll="47">47</span><span>· 2 min walk</span></span>
+                    </div>
+                    <div class="dw-circle"><span class="dw-circle-p">P</span><span class="roll" data-roll="14" data-sync="home">14</span></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>Lock Screen: rectangular and circular.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase-block" aria-labelledby="live-label">
+        <h2 class="label" id="live-label">Live while riding</h2>
+        <p class="showcase-caption">Live while you ride. If your dock fills up, Dock tells you where to go instead.</p>
+        <div class="screens pair">
+          <figure class="shot">
+            <div class="screen dl" role="img" aria-label="A Lock Screen during a ride to Via Carota. The Live Activity shows W 4 St &amp; 7 Ave S with 9 open docks, 0.6 miles to go, and a progress bar. As the ride goes on, the count drops to 6, then 3, and the pin turns amber with “Only 3 left.” The Dynamic Island expands: “Filling up · Switch to 7 Ave S &amp; Bleecker St (18 docks).” The card switches to 7 Ave S &amp; Bleecker St with 18 docks, and the island shrinks back.">
+              <div class="dl-inner" aria-hidden="true">
+                <div class="dl-island">
+                  <div class="dl-compact">
+                    <span class="dl-pin dl-pin-sm"><span class="dw-p">P</span><span class="roll" data-roll="9">9</span></span>
+                    <span class="dl-dist-sm"><span class="roll" data-roll="0.6">0.6</span> mi</span>
+                  </div>
+                  <div class="dl-expanded">
+                    <span class="dl-pin is-low"><span class="dw-p">P</span><span>3</span></span>
+                    <span class="dl-exp-station">W 4 St &amp; 7 Ave S<small>Only 3 left</small></span>
+                    <span class="dl-exp-dist">0.4 mi</span>
+                    <span class="dl-switch">Filling up · Switch to 7 Ave S &amp; Bleecker St (18 docks)</span>
+                  </div>
+                </div>
+                <div class="dw-date">Sunday, November 29</div>
+                <div class="dw-clock">9:41</div>
+                <div class="dl-card">
+                  <div class="dl-row">
+                    <span class="dl-pin dl-card-pin"><span class="dw-p">P</span><span class="roll" data-roll="9">9</span></span>
+                    <span class="dl-text">
+                      <span class="dl-station"><span class="dl-station-a">W 4 St &amp; 7 Ave S</span><span class="dl-station-b">7 Ave S &amp; Bleecker St</span></span>
+                      <span class="dl-sub"><span class="dl-walk-a">2 min walk to Via Carota</span><span class="dl-low">Only 3 left · 2 min walk</span><span class="dl-walk-b">3 min walk to Via Carota</span></span>
+                    </span>
+                    <span class="dl-dist"><span class="roll" data-roll="0.6">0.6</span> mi</span>
+                  </div>
+                  <div class="dl-bar"><span></span></div>
+                </div>
+              </div>
+            </div>
+            <figcaption>The station fills up mid-ride. Dock suggests another.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="screen is-dark">
+              <picture>
+                <img src="/assets/dock/live-activity-app-720.jpg" srcset="/assets/dock/live-activity-app-360.jpg 360w, /assets/dock/live-activity-app-720.jpg 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" loading="lazy" decoding="async"
+                     alt="A real Dock Live Activity on the iOS Simulator’s Lock Screen at 9:41, on the simulator’s default wallpaper: W 4 St &amp; 7 Ave S, 9 open docks, a 2-minute walk to Via Carota, 0.4 miles to go, with a progress bar about half full.">
+              </picture>
+            </div>
+            <figcaption>In the app</figcaption>
+          </figure>
+        </div>
+      </section>
+
+
+      <section class="themes-block" aria-labelledby="themes-label">
+        <h2 class="label" id="themes-label">NYC themes</h2>
+        <div class="screens themes">
+          <figure class="shot">
+            <div class="screen is-dark">
+              <picture>
+                <img src="/assets/dock/theme-subway-560.jpg" srcset="/assets/dock/theme-subway-280.jpg 280w, /assets/dock/theme-subway-560.jpg 560w" sizes="(max-width: 640px) calc(50vw - 30px), 250px" width="560" height="1217" loading="lazy" decoding="async"
+                     alt="Dock’s Home screen in the Subway theme: black background, white Helvetica type, a green Dock mark, and round bullets instead of pins: green with counts for Home, Work and Vital, yellow with 3 for W 4th St Courts, on ruled rows that end in arrows.">
+              </picture>
+            </div>
+            <figcaption>Subway</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="screen is-dark">
+              <picture>
+                <img src="/assets/dock/theme-taxi-560.jpg" srcset="/assets/dock/theme-taxi-280.jpg 280w, /assets/dock/theme-taxi-560.jpg 560w" sizes="(max-width: 640px) calc(50vw - 30px), 250px" width="560" height="1217" loading="lazy" decoding="async"
+                     alt="Dock’s Home screen in the Taxi theme: near-black cards with taxi-yellow accents, a yellow “riding?”, and yellow count pins with black text; the W 4th St Courts’ low count of 3 sits on a dark grey pin.">
+              </picture>
+            </div>
+            <figcaption>Taxi</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="screen">
+              <picture>
+                <img src="/assets/dock/theme-coney-560.jpg" srcset="/assets/dock/theme-coney-280.jpg 280w, /assets/dock/theme-coney-560.jpg 560w" sizes="(max-width: 640px) calc(50vw - 30px), 250px" width="560" height="1217" loading="lazy" decoding="async"
+                     alt="Dock’s Home screen in the Coney Island theme: a warm cream background, a red Dock mark and red “riding?”, red count pins, and a sky-blue pin with 3 for W 4th St Courts, which is low.">
+              </picture>
+            </div>
+            <figcaption>Coney Island</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="screen">
+              <picture>
+                <img src="/assets/dock/theme-centralpark-560.jpg" srcset="/assets/dock/theme-centralpark-280.jpg 280w, /assets/dock/theme-centralpark-560.jpg 560w" sizes="(max-width: 640px) calc(50vw - 30px), 250px" width="560" height="1217" loading="lazy" decoding="async"
+                     alt="Dock’s Home screen in the Central Park theme: a pale green background, a green Dock mark and green “riding?”, green count pins, and an orange pin with 3 for W 4th St Courts, which is low.">
+              </picture>
+            </div>
+            <figcaption>Central Park</figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="row-section">
-        <h2 class="label">Design decisions</h2>
+        <h2 class="label">Details</h2>
         <div class="rows">
           <div class="features">
-            <div class="feature"><span>No map</span><span>A map asks the rider to do the ranking. Dock does it and shows one card: station, open docks, minutes on foot. Directions open in Apple Maps, Google Maps or Citymapper.</span></div>
-            <div class="feature"><span>One job</span><span>No accounts or ride history. Saved places and recents exist only to reach the same answer faster.</span></div>
-            <div class="feature"><span>Turnstile</span><span>The look borrows from Turnstile, an NYC subway app: white cards, heavy type, count pins instead of a map. Flat surfaces, no shadows.</span></div>
-            <div class="feature"><span>Dark mode</span><span>Every color has a light and a dark value, and every text pairing is tested for 4.5:1 contrast in both. Tap the Dock mark to switch.</span></div>
+            <div class="feature"><span>Directions</span><span>Opens in your choice of Apple Maps, Google Maps or Citymapper.</span></div>
+            <div class="feature"><span>Private</span><span>No account. Your location is only used on your phone.</span></div>
+            <div class="feature"><span>Built with</span><span>SwiftUI, MapKit, WidgetKit and ActivityKit.</span></div>
           </div>
         </div>
-      </section>
-
-      <section class="screens pair" aria-label="Light and dark">
-        <figure class="shot">
-          <div class="screen">
-            <picture>
-              <source srcset="/assets/dock/result-light.avif" type="image/avif">
-              <img src="/assets/dock/result-light.jpg" width="720" height="1566" loading="lazy" decoding="async"
-                   alt="Dock’s result for Brooklyn Bridge Park in light mode: Columbia Heights & Cranberry St, 20 open docks, a 6-minute walk. Also nearby: Dock St & Front St, a 6-minute walk with only 4 left, and Henry St & Middagh St, 8 docks, an 8-minute walk.">
-            </picture>
-          </div>
-          <figcaption>Light</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="screen is-dark">
-            <picture>
-              <source srcset="/assets/dock/result-dark.avif" type="image/avif">
-              <img src="/assets/dock/result-dark.jpg" width="720" height="1566" loading="lazy" decoding="async"
-                   alt="The same Brooklyn Bridge Park result in dark mode: white text on near-black cards, with the same blue count pins.">
-            </picture>
-          </div>
-          <figcaption>Dark</figcaption>
-        </figure>
       </section>
 
       <section class="row-section">
@@ -203,25 +350,22 @@
           <div class="icons">
             <figure>
               <picture>
-                <source srcset="/assets/dock/icon-any.avif" type="image/avif">
-                <img src="/assets/dock/icon-any.jpg" width="240" height="240" loading="lazy" decoding="async"
-                     alt="Dock’s light app icon: a blue square with a white pill reading 24, a bike in a navy circle, and a green check badge.">
+                <img src="/assets/dock/icon-any-120.jpg" srcset="/assets/dock/icon-any-120.jpg 1x, /assets/dock/icon-any-240.jpg 2x" width="120" height="120" loading="lazy" decoding="async"
+                     alt="Dock’s light app icon: a blue square with a white pill reading 24, a white city bike in a navy circle, and a green check badge.">
               </picture>
               <figcaption>Light</figcaption>
             </figure>
             <figure>
               <picture>
-                <source srcset="/assets/dock/icon-dark.avif" type="image/avif">
-                <img src="/assets/dock/icon-dark.jpg" width="240" height="240" loading="lazy" decoding="async"
-                     alt="Dock’s dark app icon: a near-black square with a blue pill reading 24 in white, a bike, and a green check badge.">
+                <img src="/assets/dock/icon-dark-120.jpg" srcset="/assets/dock/icon-dark-120.jpg 1x, /assets/dock/icon-dark-240.jpg 2x" width="120" height="120" loading="lazy" decoding="async"
+                     alt="Dock’s dark app icon: a near-black square with a blue pill reading 24 in white, the city bike, and a green check badge.">
               </picture>
               <figcaption>Dark</figcaption>
             </figure>
             <figure>
               <picture>
-                <source srcset="/assets/dock/icon-tinted.avif" type="image/avif">
-                <img src="/assets/dock/icon-tinted.jpg" width="240" height="240" loading="lazy" decoding="async"
-                     alt="Dock’s tinted app icon: a grey pill reading 24, a bike, and a check badge on a dark grey square.">
+                <img src="/assets/dock/icon-tinted-120.jpg" srcset="/assets/dock/icon-tinted-120.jpg 1x, /assets/dock/icon-tinted-240.jpg 2x" width="120" height="120" loading="lazy" decoding="async"
+                     alt="Dock’s tinted app icon: a light grey pill reading 24, the city bike in a grey circle, and a check badge, on a dark grey square.">
               </picture>
               <figcaption>Tinted</figcaption>
             </figure>
@@ -230,16 +374,10 @@
         </div>
       </section>
 
-      <section class="row-section">
-        <h2 class="label" style="padding-top: 10px">What he learned</h2>
-        <div class="rows prose">
-          <!-- Draft, inferred from the commit history. Albert to confirm or rewrite. -->
-          <p>Straight lines lie in this city. Across the East River, a straight-line guess made a 32-minute walk look like 11, so the wider search now trusts only real walking times.</p>
-          <p>The first penalty, 2 minutes per missing dock, was too gentle in crowded areas. The steeper table sends riders to real room.</p>
-        </div>
-      </section>
-
-      <p class="note">Dock is an independent project. It isn’t affiliated with or endorsed by Citi Bike or Lyft. Station data comes from Citi Bike’s public GBFS feed; walking times come from Apple Maps.</p>
+      <div class="signoff-block">
+        <p class="signoff">Designed in <span class="italic">New York City.</span></p>
+        <p class="note">Not affiliated with Citi Bike or Lyft.</p>
+      </div>
 
     </main>
 

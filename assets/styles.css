@@ -344,26 +344,299 @@ body:not(.index) .view-index { display: none; }
 .video-toggle:hover { opacity: 0.6; }
 .features { font-size: 20px; line-height: 1.45; }
 .step { display: inline-block; width: 3ch; font-size: 12px; }
-.subhead { margin: 40px 0 12px; }
 .small-prose { font-size: 19px; line-height: 1.5; color: var(--soft); max-width: 720px; }
 .small-prose p { margin: 0 0 14px; }
-.formula { font-family: var(--mono); font-size: 14px; color: var(--fg); }
 .penalty {
   border-collapse: collapse;
-  margin: 0 0 18px;
+  margin: 28px 0 0;
   font-family: var(--mono);
   font-size: 13px;
   color: var(--fg);
 }
+.penalty caption { text-align: left; }
 .penalty th, .penalty td { padding: 8px 18px 8px 0; text-align: left; border-bottom: 1px solid var(--rule); font-weight: 400; }
 .penalty thead th { color: var(--muted); }
 .penalty th[scope="row"] { color: var(--muted); }
 .icons { display: flex; flex-wrap: wrap; gap: 24px 32px; }
 .icons figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.icons img { display: block; width: 112px; height: 112px; border-radius: 22.5%; }
+.icons img { display: block; width: 88px; height: 88px; border-radius: 22.5%; }
 .note { margin: 0; max-width: 640px; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+/* Dock hero: light by default; dark spreads out in a circle from the Dock mark (top left of Home). */
+.hero-screens .screen { position: relative; }
+.hero-screens.is-switchable .screen { cursor: pointer; }
+.hero-screens .dark-layer {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 9.5% 11%);
+  transition: clip-path 0.6s ease-in-out;
+}
+.hero-screens.is-dark .dark-layer { clip-path: circle(150% at 9.5% 11%); }
+.mode-toggle { min-height: 44px; }
+
+/* NYC themes: four phones in a row, two by two on small screens. */
+.themes-block { display: flex; flex-direction: column; gap: 14px; }
+.themes-block > .label { margin: 0; }
+.screens.themes { gap: 24px; justify-content: space-between; }
+.screens.themes .shot { flex: 1 1 200px; max-width: 250px; }
+
+.signoff-block { display: flex; flex-direction: column; gap: 10px; }
+.signoff { margin: 0; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.3; }
 
 @media (max-width: 640px) {
   .dock-main { gap: 48px; }
   .penalty th, .penalty td { padding-right: 10px; }
+  .screens.themes { gap: 16px; }
+  .screens.themes .shot { flex: 1 1 calc(50% - 8px); max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-screens .dark-layer { transition: none; }
+}
+
+/* Dock: the answer under the problem, and the widget and Live Activity showcases. */
+.answer { display: flex; }
+.showcase-block { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.showcase-block > .label { margin: 0; }
+.showcase-caption { margin: 0 0 10px; max-width: 720px; min-width: 0; overflow-wrap: break-word; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.3; }
+.widget-screens .screen { cursor: pointer; }
+
+/* Rolling numbers: the old value slides out as the new one slides in. */
+.roll { display: inline-grid; overflow: hidden; vertical-align: bottom; font-variant-numeric: tabular-nums; }
+.roll > span { grid-area: 1 / 1; transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.45s ease; }
+.roll > .is-below { transform: translateY(100%); opacity: 0; }
+.roll > .is-above { transform: translateY(-100%); opacity: 0; }
+
+/* Phone content drawn in HTML, sized in container units so it scales with the frame. */
+.screen.dw, .screen.dl {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  border-color: var(--rule);
+}
+.dw-inner, .dl-inner { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+/* Classic colours, light and dark (the same tokens as the app). */
+.dw {
+  --wall: linear-gradient(165deg, #C9D6F5 0%, #E9E4F2 55%, #F6E3D3 100%);
+  --app: rgba(255, 255, 255, 0.55);
+  --card: #FFFFFF; --ink: #1F0E1C; --sec: #6A6170;
+  --pin: #2F5BD8; --pin-inner: #16307A;
+  color: var(--ink);
+}
+.widget-screens.is-dark .dw {
+  --wall: linear-gradient(165deg, #1A2140 0%, #241B2E 55%, #2E1F22 100%);
+  --app: rgba(255, 255, 255, 0.14);
+  --card: #1C171D; --ink: #F5F2F6; --sec: #A59DA7;
+  --pin: #476FE3; --pin-inner: #1B2E6E;
+}
+.dw .dw-inner { background: var(--wall); transition: background-color 0.4s ease; }
+.dw-lock .dw-inner, .dl-inner {
+  background: linear-gradient(170deg, #2B3A66 0%, #3B2A4F 50%, #1B1424 100%);
+  color: #FFFFFF;
+}
+.widget-screens.is-dark .dw-lock .dw-inner { background: linear-gradient(170deg, #10162B 0%, #1C1426 50%, #0B080E 100%); }
+/* The Live Activity Lock Screen follows the same switch as the widgets. */
+.walls-dark .dl-inner { background: linear-gradient(170deg, #10162B 0%, #1C1426 50%, #0B080E 100%); }
+
+.dw-status { display: flex; justify-content: space-between; align-items: center; padding: 5.2cqw 9cqw 0 10cqw; font-size: 4.3cqw; font-weight: 700; height: 13cqw; }
+.dw-lock .dw-status, .dl-inner .dw-status { color: #FFFFFF; }
+.dw-icons { display: flex; gap: 1.3cqw; align-items: flex-end; }
+.dw-icons i { display: block; width: 4.6cqw; height: 2.6cqw; border-radius: 0.8cqw; background: currentColor; opacity: 0.9; }
+.dw-icons i:last-child { width: 6.4cqw; height: 2.9cqw; }
+
+.dw-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6cqw 5.4cqw;
+  padding: 3cqw 6.5cqw 0;
+}
+.dw-app { aspect-ratio: 1; border-radius: 23%; background: var(--app); }
+.dw-dock {
+  margin: auto 3.5cqw 3.5cqw;
+  padding: 3.6cqw 3cqw;
+  border-radius: 9cqw;
+  background: var(--app);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5.4cqw;
+}
+.dw-widget {
+  background: var(--card);
+  border-radius: 6.4cqw;
+  padding: 4.2cqw 4.4cqw;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+.dw-small { grid-column: span 2; grid-row: span 2; aspect-ratio: 1; }
+.dw-medium { grid-column: span 4; flex-direction: row; gap: 4cqw; height: calc((100cqw - 13cqw - 5.4cqw * 3) / 2 + 0cqw); }
+.dw-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.dw-place { font-size: 3.4cqw; font-weight: 700; color: var(--sec); }
+.dw-station { margin-top: auto; font-size: 3.4cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dw-walk { font-size: 3cqw; font-weight: 500; color: var(--sec); }
+.dw-updated { font-size: 2.6cqw; font-weight: 500; color: var(--sec); margin-top: 0.6cqw; }
+
+/* The count pin: a capsule with a P in a darker circle, then the count. */
+.dw-pin, .dl-pin {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  margin-top: 2.2cqw;
+  padding: 0.16em 0.5em 0.16em 0.16em;
+  border-radius: 999px;
+  background: var(--pin, #2F5BD8);
+  color: #FFFFFF;
+  font-size: 5.4cqw;
+  font-weight: 800;
+  line-height: 1;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.dw-p {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  background: var(--pin-inner, #16307A);
+  font-size: 0.8em;
+  padding-left: 0.04em;
+  transition: background-color 0.35s ease;
+}
+.dw-pin .roll, .dl-pin .roll { min-width: 1.15em; }
+.dw-pin.is-low, .dl-pin.is-low { --pin: #F0A020; --pin-inner: #FFC861; color: #1F0E1C; }
+.dw-pin.is-low .dw-p, .dl-pin.is-low .dw-p { color: #1F0E1C; }
+
+/* Lock Screen */
+.dw-date { text-align: center; margin-top: 3cqw; font-family: system-ui, -apple-system, sans-serif; font-size: 4.6cqw; font-weight: 600; opacity: 0.9; }
+.dw-clock { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 25cqw; font-weight: 700; line-height: 1; letter-spacing: -0.02em; opacity: 0.92; }
+.dw-lockrow { display: flex; align-items: center; justify-content: center; gap: 4cqw; margin-top: 5cqw; padding: 0 7cqw; }
+.dw-rect {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-direction: column; gap: 1.2cqw;
+  padding: 2.6cqw 3.6cqw;
+  border-radius: 4.5cqw;
+  background: rgba(255, 255, 255, 0.16);
+}
+.dw-rect-title { font-size: 3.4cqw; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dw-rect-line { display: flex; align-items: center; gap: 1.4cqw; font-size: 3.6cqw; font-weight: 700; }
+.dw-p-mini { display: inline-grid; place-items: center; width: 4.6cqw; height: 4.6cqw; border-radius: 50%; background: #FFFFFF; color: #2B2340; font-size: 2.9cqw; font-weight: 800; }
+.dw-circle {
+  flex: none;
+  position: relative;
+  width: 17cqw; height: 17cqw;
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background:
+    radial-gradient(circle, rgba(31, 24, 44, 0.65) 63%, transparent 64%),
+    conic-gradient(#FFFFFF 0 72%, rgba(255, 255, 255, 0.28) 72% 100%);
+  font-weight: 800; line-height: 1;
+}
+.dw-circle-p { font-size: 3cqw; opacity: 0.8; }
+.dw-circle .roll { font-size: 5.4cqw; }
+
+.dw-small .dw-pin { font-size: 7.4cqw; }
+.dw-medium .dw-pin { font-size: 6.4cqw; }
+.dw-station { font-size: 3.6cqw; }
+
+/* Live Activity */
+.screen.dl { background: #0B080E; }
+
+/* Dynamic Island, in proportion to the screen: 32% wide and 4.4% of the height (9.53cqw),
+   1.3% from the top (2.82cqw). With a Live Activity it grows to 64%, centred; expanded it is
+   94% by 18% of the height (39cqw). Width and height animate together from the top centre. */
+.dl-island {
+  position: absolute;
+  top: 2.82cqw;
+  left: 50%;
+  width: 32cqw;
+  height: 9.53cqw;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  border-radius: 4.77cqw;
+  background: #000000;
+  overflow: hidden;
+  z-index: 2;
+  transition:
+    width 0.6s cubic-bezier(0.34, 1.32, 0.5, 1),
+    height 0.6s cubic-bezier(0.34, 1.32, 0.5, 1),
+    border-radius 0.6s cubic-bezier(0.34, 1.32, 0.5, 1);
+}
+.dl.is-active .dl-island { width: 64cqw; }
+.dl.is-expanded .dl-island { width: 94cqw; height: 39cqw; border-radius: 5.07cqw; }
+
+/* Compact: leading pin at the left end, trailing distance at the right end, 3cqw in from each,
+   both vertically centred. The middle 32cqw (the camera) stays clear. */
+.dl-compact {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3cqw;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.dl.is-active .dl-compact { opacity: 1; transition-delay: 0.15s; }
+.dl.is-expanded .dl-compact { opacity: 0; transition-delay: 0s; }
+.dl-pin-sm { margin: 0; font-size: 3.3cqw; max-width: 13cqw; }
+.dl-dist-sm { font-size: 3.3cqw; font-weight: 700; color: #FFFFFF; white-space: nowrap; max-width: 13cqw; text-align: right; }
+
+/* Expanded: leading pin, centred station, trailing distance; the switch message below. */
+.dl-expanded {
+  position: absolute;
+  inset: 0;
+  padding: 4.6cqw 5cqw 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 3cqw;
+  row-gap: 3cqw;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  color: #FFFFFF;
+}
+.dl.is-expanded .dl-expanded { opacity: 1; transition-delay: 0.25s; }
+.dl-expanded .dl-pin { margin: 0; font-size: 5cqw; }
+.dl-exp-station { min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 3.8cqw; font-weight: 800; }
+.dl-exp-station small { font-size: 3cqw; font-weight: 700; color: #F5B547; }
+.dl-exp-dist { font-size: 3.8cqw; font-weight: 700; text-align: right; }
+.dl-switch { grid-column: 1 / -1; font-size: 3.4cqw; font-weight: 700; line-height: 1.3; color: #F5B547; text-align: center; }
+
+.dl-inner .dw-date { margin-top: 45cqw; }
+.dl-card {
+  margin: auto 4.7cqw 22cqw;
+  padding: 4cqw 4.4cqw 3.6cqw;
+  border-radius: 6.5cqw;
+  background: rgba(20, 16, 21, 0.92);
+  color: #FFFFFF;
+}
+.dl-row { display: flex; align-items: center; gap: 3cqw; }
+.dl-card-pin { margin: 0; font-size: 5.4cqw; }
+.dl-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.6cqw; }
+.dl-station, .dl-sub { display: grid; }
+.dl-station > span { grid-area: 1 / 1; transition: opacity 0.35s ease; }
+.dl-station { font-size: 4cqw; font-weight: 800; }
+.dl-sub { font-size: 3cqw; font-weight: 500; color: #A59DA7; }
+.dl-sub > span { grid-area: 1 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 0.35s ease; }
+.dl-low { color: #F5B547; font-weight: 700; opacity: 0; }
+.dl.is-low .dl-low { opacity: 1; }
+.dl.is-low .dl-walk-a { opacity: 0; }
+.dl-station-b, .dl-walk-b { opacity: 0; }
+.dl.is-switched .dl-station-a, .dl.is-switched .dl-walk-a { opacity: 0; }
+.dl.is-switched .dl-station-b, .dl.is-switched .dl-walk-b { opacity: 1; }
+.dl-dist { font-size: 3.8cqw; font-weight: 700; white-space: nowrap; }
+.dl-bar { margin-top: 3.4cqw; height: 1.2cqw; border-radius: 1cqw; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.dl-bar span { display: block; height: 100%; width: var(--progress, 0%); border-radius: inherit; background: #476FE3; }
+.dl.is-riding .dl-bar span { transition: width var(--ride, 9s) linear; }
+.dl .dl-pin { --pin: #476FE3; --pin-inner: #1B2E6E; align-self: center; }
+.dl .dl-pin.is-low { --pin: #F0A020; --pin-inner: #FFC861; }
+.dl.no-anim *, .dl.no-anim { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .roll > span, .dw-pin, .dl-pin, .dl-island, .dl-compact, .dl-expanded, .dl-station > span, .dl-sub > span, .dl-low, .dl-bar span, .dw-widget, .dw .dw-inner { transition: none !important; }
 }

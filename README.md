@@ -8,7 +8,7 @@ Personal site for Albert Rinehart. Plain HTML, CSS and JavaScript with no build 
 index.html                     Home: Read / Index views (click anywhere to toggle)
 mise/index.html                Mise project page
 dock/index.html                Dock project page
-assets/dock.js                 Dock page: plays the intro clip while on screen, with Pause/Play
+assets/dock.js                 Dock page: light/dark toggles, intro clip, live widget and Live Activity mockups
 assets/styles.css              All styles
 assets/main.js                 Toggle + renders rides from data/rides.json
 assets/powered-by-strava.svg   Official Strava attribution logo (add it, see below)
@@ -29,7 +29,7 @@ Then open http://localhost:8000. (Opening index.html directly won't load the rid
 ## Placeholders to fill before launch
 
 - `mise/index.html`: Budget, Accounts and Reports screenshots in every Mise theme, in `assets/mise/` as `<theme>-<screen>.jpg` (720×1566, captured from the iOS Simulator with demo data). Tapping the phones cycles through the themes (`assets/mise.js`).
-- `dock/index.html`: WebM versions of the two clips (`intro.webm`, `flow.webm`; the `<source>` tags are commented out) and a Get Dock link (commented out). Media lives in `assets/dock/`: screenshots at 720×1566 as AVIF plus a JPEG fallback, video as H.264 MP4 with a JPEG poster.
+- `dock/index.html`: a Get Dock link once there is one. Media lives in `assets/dock/` as JPEG at 1x and 2x (`<name>-360`/`-720`; themes `-280`/`-560`; icons `-120`/`-240`) and the intro as H.264 MP4 (720×1566) with a JPEG poster. Screens come from the Dock app's DEBUG showcase data (`-showcase YES`; `-showcase plus -plusUsesStoreKit YES` for the locked places), captured on the iPhone 17 simulator with a 9:41 status bar. The intro joins each page recorded with `-onboardingPage 0…3`, encoded with AVFoundation since ffmpeg isn't installed. The widget and Live Activity phones are HTML/CSS in the page, animated by `assets/dock.js`. (No AVIF: this Mac's `sips` writes AVIFs over 512 px that Chromium draws as blank.)
 
 ## Ride stats
 
