@@ -1,14 +1,36 @@
 {
-  "updated_at": "2026-12-01T00:09:18.882Z",
-  "week_miles": 0,
-  "ytd_miles": 6377,
-  "ytd_elevation_ft": 229846,
-  "ytd_rides": 269,
-  "ytd_hours": 371,
-  "all_miles": 11810,
-  "all_elevation_ft": 424115,
-  "all_rides": 595,
+  "updated_at": "2026-12-02T09:08:06.655Z",
+  "week_miles": 44,
+  "ytd_miles": 6421,
+  "ytd_elevation_ft": 230994,
+  "ytd_rides": 271,
+  "ytd_hours": 374,
+  "all_miles": 11854,
+  "all_elevation_ft": 425263,
+  "all_rides": 597,
   "recent": [
+    {
+      "id": 21196408071,
+      "name": "Cycling",
+      "date": "2026-12-01T23:43:15Z",
+      "miles": 16.4,
+      "elevation_ft": 0,
+      "moving_time_s": 3825,
+      "avg_watts": 191,
+      "type": "Ride",
+      "best20_watts": 210
+    },
+    {
+      "id": 21183944596,
+      "name": "Not windy",
+      "date": "2026-12-01T00:21:20Z",
+      "miles": 27.4,
+      "elevation_ft": 1148,
+      "moving_time_s": 5771,
+      "avg_watts": 203,
+      "type": "Ride",
+      "best20_watts": 289
+    },
     {
       "id": 21160805088,
       "name": "Took the long way to chipotle",
@@ -40,7 +62,7 @@
       "moving_time_s": 6510,
       "avg_watts": 176,
       "type": "Ride",
-      "best20_watts": 220
+      "best20_watts": null
     },
     {
       "id": 21058902347,
@@ -96,28 +118,6 @@
       "avg_watts": 197,
       "type": "Ride",
       "best20_watts": 200
-    },
-    {
-      "id": 21003243319,
-      "name": "PP 🤲",
-      "date": "2026-11-15T20:41:10Z",
-      "miles": 24.9,
-      "elevation_ft": 879,
-      "moving_time_s": 6067,
-      "avg_watts": 136,
-      "type": "Ride",
-      "best20_watts": 189
-    },
-    {
-      "id": 21003246788,
-      "name": "Cycling",
-      "date": "2026-11-12T00:17:24Z",
-      "miles": 25.7,
-      "elevation_ft": 1010,
-      "moving_time_s": 5201,
-      "avg_watts": 194,
-      "type": "Ride",
-      "best20_watts": 268
     }
   ]
 }
