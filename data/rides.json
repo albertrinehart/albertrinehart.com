@@ -1,14 +1,25 @@
 {
-  "updated_at": "2026-12-02T09:08:06.655Z",
-  "week_miles": 44,
-  "ytd_miles": 6421,
-  "ytd_elevation_ft": 230994,
-  "ytd_rides": 271,
-  "ytd_hours": 374,
-  "all_miles": 11854,
-  "all_elevation_ft": 425263,
-  "all_rides": 597,
+  "updated_at": "2026-12-03T13:35:10.767Z",
+  "week_miles": 68,
+  "ytd_miles": 6445,
+  "ytd_elevation_ft": 232133,
+  "ytd_rides": 272,
+  "ytd_hours": 375,
+  "all_miles": 11878,
+  "all_elevation_ft": 426401,
+  "all_rides": 598,
   "recent": [
+    {
+      "id": 21209367645,
+      "name": "New boot goofin",
+      "date": "2026-12-03T00:18:00Z",
+      "miles": 24.5,
+      "elevation_ft": 1138,
+      "moving_time_s": 4843,
+      "avg_watts": 187,
+      "type": "Ride",
+      "best20_watts": 285
+    },
     {
       "id": 21196408071,
       "name": "Cycling",
@@ -62,7 +73,7 @@
       "moving_time_s": 6510,
       "avg_watts": 176,
       "type": "Ride",
-      "best20_watts": null
+      "best20_watts": 220
     },
     {
       "id": 21058902347,
@@ -107,17 +118,6 @@
       "avg_watts": 191,
       "type": "Ride",
       "best20_watts": 220
-    },
-    {
-      "id": 21008934315,
-      "name": "🫪🫪🫪",
-      "date": "2026-11-16T12:56:43Z",
-      "miles": 17.4,
-      "elevation_ft": 0,
-      "moving_time_s": 3612,
-      "avg_watts": 197,
-      "type": "Ride",
-      "best20_watts": 200
     }
   ]
 }
