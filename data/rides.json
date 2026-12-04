@@ -1,14 +1,25 @@
 {
-  "updated_at": "2026-12-03T13:35:10.767Z",
-  "week_miles": 68,
-  "ytd_miles": 6445,
-  "ytd_elevation_ft": 232133,
-  "ytd_rides": 272,
-  "ytd_hours": 375,
-  "all_miles": 11878,
-  "all_elevation_ft": 426401,
-  "all_rides": 598,
+  "updated_at": "2026-12-04T19:46:58.545Z",
+  "week_miles": 98,
+  "ytd_miles": 6475,
+  "ytd_elevation_ft": 233432,
+  "ytd_rides": 273,
+  "ytd_hours": 377,
+  "all_miles": 11907,
+  "all_elevation_ft": 427700,
+  "all_rides": 599,
   "recent": [
+    {
+      "id": 21226316997,
+      "name": "Spatzed",
+      "date": "2026-12-04T11:52:44Z",
+      "miles": 29.2,
+      "elevation_ft": 1299,
+      "moving_time_s": 6405,
+      "avg_watts": 185,
+      "type": "Ride",
+      "best20_watts": 222
+    },
     {
       "id": 21209367645,
       "name": "New boot goofin",
@@ -107,17 +118,6 @@
       "avg_watts": 205,
       "type": "Ride",
       "best20_watts": 300
-    },
-    {
-      "id": 21028888272,
-      "name": "Cycling",
-      "date": "2026-11-17T23:53:57Z",
-      "miles": 17.2,
-      "elevation_ft": 0,
-      "moving_time_s": 3908,
-      "avg_watts": 191,
-      "type": "Ride",
-      "best20_watts": 220
     }
   ]
 }
