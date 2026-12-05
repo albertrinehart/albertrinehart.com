@@ -1,14 +1,25 @@
 {
-  "updated_at": "2026-12-04T19:46:58.545Z",
-  "week_miles": 98,
-  "ytd_miles": 6475,
-  "ytd_elevation_ft": 233432,
-  "ytd_rides": 273,
-  "ytd_hours": 377,
-  "all_miles": 11907,
-  "all_elevation_ft": 427700,
-  "all_rides": 599,
+  "updated_at": "2026-12-05T19:23:00.091Z",
+  "week_miles": 141,
+  "ytd_miles": 6518,
+  "ytd_elevation_ft": 235761,
+  "ytd_rides": 274,
+  "ytd_hours": 379,
+  "all_miles": 11951,
+  "all_elevation_ft": 430030,
+  "all_rides": 600,
   "recent": [
+    {
+      "id": 21240665969,
+      "name": "Cycling",
+      "date": "2026-12-05T14:21:41Z",
+      "miles": 43.6,
+      "elevation_ft": 2329,
+      "moving_time_s": 8561,
+      "avg_watts": 191,
+      "type": "Ride",
+      "best20_watts": 237
+    },
     {
       "id": 21226316997,
       "name": "Spatzed",
@@ -107,17 +118,6 @@
       "avg_watts": 201,
       "type": "Ride",
       "best20_watts": 254
-    },
-    {
-      "id": 21041918048,
-      "name": "Oh",
-      "date": "2026-11-18T23:48:32Z",
-      "miles": 27.3,
-      "elevation_ft": 1099,
-      "moving_time_s": 5522,
-      "avg_watts": 205,
-      "type": "Ride",
-      "best20_watts": 300
     }
   ]
 }
