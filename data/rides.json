@@ -1,14 +1,25 @@
 {
-  "updated_at": "2026-12-05T19:23:00.091Z",
-  "week_miles": 141,
-  "ytd_miles": 6518,
-  "ytd_elevation_ft": 235761,
-  "ytd_rides": 274,
-  "ytd_hours": 379,
-  "all_miles": 11951,
-  "all_elevation_ft": 430030,
-  "all_rides": 600,
+  "updated_at": "2026-12-06T19:22:48.262Z",
+  "week_miles": 186,
+  "ytd_miles": 6563,
+  "ytd_elevation_ft": 237579,
+  "ytd_rides": 275,
+  "ytd_hours": 382,
+  "all_miles": 11996,
+  "all_elevation_ft": 431847,
+  "all_rides": 601,
   "recent": [
+    {
+      "id": 21242144012,
+      "name": "Cycling",
+      "date": "2026-12-05T17:49:36Z",
+      "miles": 44.7,
+      "elevation_ft": 1818,
+      "moving_time_s": 8630,
+      "avg_watts": 176,
+      "type": "Ride",
+      "best20_watts": 261
+    },
     {
       "id": 21240665969,
       "name": "Cycling",
@@ -107,17 +118,6 @@
       "avg_watts": 198,
       "type": "Ride",
       "best20_watts": 263
-    },
-    {
-      "id": 21046941027,
-      "name": "Cycling",
-      "date": "2026-11-19T11:58:42Z",
-      "miles": 27.4,
-      "elevation_ft": 1076,
-      "moving_time_s": 5436,
-      "avg_watts": 201,
-      "type": "Ride",
-      "best20_watts": 254
     }
   ]
 }
