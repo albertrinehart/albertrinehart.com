@@ -1,14 +1,36 @@
 {
-  "updated_at": "2026-12-16T20:20:53.264Z",
-  "week_miles": 17,
-  "ytd_miles": 6674,
-  "ytd_elevation_ft": 242083,
-  "ytd_rides": 280,
-  "ytd_hours": 389,
-  "all_miles": 12106,
-  "all_elevation_ft": 436352,
-  "all_rides": 606,
+  "updated_at": "2026-12-17T17:15:03.785Z",
+  "week_miles": 61,
+  "ytd_miles": 6718,
+  "ytd_elevation_ft": 243219,
+  "ytd_rides": 282,
+  "ytd_hours": 391,
+  "all_miles": 12151,
+  "all_elevation_ft": 437487,
+  "all_rides": 608,
   "recent": [
+    {
+      "id": 21377476518,
+      "name": "Rough morning for these individuals",
+      "date": "2026-12-17T11:58:28Z",
+      "miles": 27.5,
+      "elevation_ft": 1135,
+      "moving_time_s": 5722,
+      "avg_watts": 203,
+      "type": "Ride",
+      "best20_watts": 261
+    },
+    {
+      "id": 21372679156,
+      "name": "Cycling",
+      "date": "2026-12-17T00:11:23Z",
+      "miles": 17,
+      "elevation_ft": 0,
+      "moving_time_s": 3762,
+      "avg_watts": 198,
+      "type": "Ride",
+      "best20_watts": 210
+    },
     {
       "id": 21349210612,
       "name": "Coolio",
@@ -96,28 +118,6 @@
       "avg_watts": 185,
       "type": "Ride",
       "best20_watts": 222
-    },
-    {
-      "id": 21209367645,
-      "name": "New boot goofin",
-      "date": "2026-12-03T00:18:00Z",
-      "miles": 24.5,
-      "elevation_ft": 1138,
-      "moving_time_s": 4843,
-      "avg_watts": 187,
-      "type": "Ride",
-      "best20_watts": 285
-    },
-    {
-      "id": 21196408071,
-      "name": "Cycling",
-      "date": "2026-12-01T23:43:15Z",
-      "miles": 16.4,
-      "elevation_ft": 0,
-      "moving_time_s": 3825,
-      "avg_watts": 191,
-      "type": "Ride",
-      "best20_watts": 210
     }
   ]
 }
