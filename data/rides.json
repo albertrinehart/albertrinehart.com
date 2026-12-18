@@ -1,14 +1,25 @@
 {
-  "updated_at": "2026-12-17T17:15:03.785Z",
-  "week_miles": 61,
-  "ytd_miles": 6718,
-  "ytd_elevation_ft": 243219,
-  "ytd_rides": 282,
-  "ytd_hours": 391,
-  "all_miles": 12151,
-  "all_elevation_ft": 437487,
-  "all_rides": 608,
+  "updated_at": "2026-12-18T16:50:08.438Z",
+  "week_miles": 88,
+  "ytd_miles": 6745,
+  "ytd_elevation_ft": 244347,
+  "ytd_rides": 283,
+  "ytd_hours": 393,
+  "all_miles": 12178,
+  "all_elevation_ft": 438616,
+  "all_rides": 609,
   "recent": [
+    {
+      "id": 21388264071,
+      "name": "Cycling",
+      "date": "2026-12-18T12:10:49Z",
+      "miles": 27.3,
+      "elevation_ft": 1129,
+      "moving_time_s": 5835,
+      "avg_watts": 190,
+      "type": "Ride",
+      "best20_watts": 231
+    },
     {
       "id": 21377476518,
       "name": "Rough morning for these individuals",
@@ -107,17 +118,6 @@
       "avg_watts": 191,
       "type": "Ride",
       "best20_watts": 237
-    },
-    {
-      "id": 21226316997,
-      "name": "Spatzed",
-      "date": "2026-12-04T11:52:44Z",
-      "miles": 29.2,
-      "elevation_ft": 1299,
-      "moving_time_s": 6405,
-      "avg_watts": 185,
-      "type": "Ride",
-      "best20_watts": 222
     }
   ]
 }
