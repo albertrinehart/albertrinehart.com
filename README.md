@@ -7,7 +7,7 @@ Personal site for Albert Rinehart. Plain HTML, CSS and JavaScript with no build 
 ```
 index.html                     Home: Read / Index views (click anywhere to toggle)
 dock/index.html                Dock project page
-assets/dock.js                 Dock page: light/dark toggles, intro clip, live widget and Live Activity mockups
+assets/dock.js                 Dock page: hero light/dark switch and intro clip
 assets/styles.css              All styles
 assets/main.js                 Toggle + renders rides from data/rides.json
 assets/powered-by-strava.svg   Official Strava attribution logo (add it, see below)
@@ -27,7 +27,7 @@ Then open http://localhost:8000. (Opening index.html directly won't load the rid
 
 ## Placeholders to fill before launch
 
-- `dock/index.html`: a Get Dock link once there is one. Media lives in `assets/dock/` as JPEG at 1x and 2x (`<name>-360`/`-720`; themes `-280`/`-560`; icons `-120`/`-240`) and the intro as H.264 MP4 (720×1566) with a JPEG poster. Screens come from the Dock app's DEBUG showcase data (`-showcase YES`; `-showcase plus -plusUsesStoreKit YES` for the locked places), captured on the iPhone 17 simulator with a 9:41 status bar. The intro joins each page recorded with `-onboardingPage 0…3`, encoded with AVFoundation since ffmpeg isn't installed. The widget and Live Activity phones are HTML/CSS in the page, animated by `assets/dock.js`. (No AVIF: this Mac's `sips` writes AVIFs over 512 px that Chromium draws as blank.)
+- `dock/index.html`: a Get Dock link once there is one. Media lives in `assets/dock/` as JPEG at 1x and 2x (`<name>-360`/`-720`; themes `-280`/`-560`; icons `-120`/`-240`) and the intro as H.264 MP4 (720×1566) with a JPEG poster. Every screen comes from the Dock 1.1 test build, with a 9:41 status bar. Files keep their names when they are replaced, so bump the `?v=` on the Dock page’s media, CSS and JS links when they change. (No AVIF: this Mac's `sips` writes AVIFs over 512 px that Chromium draws as blank.)
 
 ## Ride stats
 
