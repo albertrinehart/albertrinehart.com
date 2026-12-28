@@ -101,26 +101,26 @@
       </section>
 
       <section class="row-section">
-        <h2 class="label">How it works</h2>
+        <h2 class="label" style="padding-top: 10px">How Dock works</h2>
         <div class="rows">
-          <div class="features">
-            <div class="feature"><span><span class="mono muted step">01</span>Where to</span><span>Type where you’re going, or tap the location button for docks near you. Dock covers New York City only. It shows the best station to dock at, plus two backups. Tap a backup to switch to it.</span></div>
-            <div class="feature"><span><span class="mono muted step">02</span>Room, then distance</span><span>Best means the closest station with real room, using actual walking times from Apple Maps, not a straight line.</span></div>
-            <div class="feature"><span><span class="mono muted step">03</span>Nearly full is far</span><span>A nearly full station counts as a longer walk, so Dock won’t send you somewhere that will be full when you arrive. In crowded areas it searches further out until it finds room.</span></div>
-            <div class="feature"><span><span class="mono muted step">04</span>Live counts</span><span>Counts come from Citi Bike’s public feed and refresh while you look. Stations filling up are flagged: “Only 3 left.” Dock also shows when the counts were last updated.</span></div>
-            <div class="feature"><span><span class="mono muted step">05</span>Dock choice</span><span>Choose Closest, Balanced, or Room to spare. Closest keeps the walk short. Room to spare goes where there are plenty of docks.</span></div>
-            <div class="feature"><span><span class="mono muted step">06</span>Search on a map</span><span>See results as a list or on a map. Search the area you’re looking at, or drop a pin.</span></div>
-            <div class="feature"><span><span class="mono muted step">07</span>Share from Apple Maps</span><span>Share a place to Dock and see the best station without leaving Maps.</span></div>
+          <div class="prose">
+            <p>Tell Dock where you’re riding. It checks which nearby Citi Bike stations have open docks, adds up the walk from each, and picks one. If a station is nearly full, Dock treats it as a longer walk, because it may fill before you arrive.</p>
           </div>
-          <table class="penalty">
-            <caption class="label">Added to the walk, on Balanced</caption>
-            <thead><tr><th scope="col">Open docks</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
-            <tbody><tr><th scope="row">Minutes</th><td>+15</td><td>+11</td><td>+8</td><td>+5</td><td>+3</td><td>+1</td></tr></tbody>
-          </table>
+          <h3 class="label sub-label">One search, step by step</h3>
+          <div class="features">
+            <div class="feature"><span><span class="mono muted step">01</span>You type a place</span><span>Apple Maps suggests matches, and Dock keeps only those in New York City.</span></div>
+            <div class="feature"><span><span class="mono muted step">02</span>Dock finds stations nearby</span><span>It starts with the eight closest that are accepting bikes.</span></div>
+            <div class="feature"><span><span class="mono muted step">03</span>It gets the walks</span><span>Apple Maps gives the walking time from each station to your destination.</span></div>
+            <div class="feature"><span><span class="mono muted step">04</span>It adds a penalty</span><span>Fewer than seven open docks adds minutes. Full stations are out. If no station has enough room, Dock looks farther away.</span></div>
+            <div class="feature"><span><span class="mono muted step">05</span>You see one answer</span><span>The lowest total wins. You also get two backups, including one with plenty of room if there is one.</span></div>
+            <div class="feature"><span><span class="mono muted step">06</span>Dock choice</span><span>Choose Closest, Balanced, or Room to spare. Closest keeps the walk short. Room to spare goes where there are plenty of docks.</span></div>
+            <div class="feature"><span><span class="mono muted step">07</span>Search on a map</span><span>See results as a list or on a map. Search the area you’re looking at, or drop a pin.</span></div>
+            <div class="feature"><span><span class="mono muted step">08</span>Share from Apple Maps</span><span>Share a place to Dock and see the best station without leaving Maps.</span></div>
+          </div>
         </div>
       </section>
 
-      <section class="screens" aria-label="How it works">
+      <section class="screens" aria-label="Dock choice, search and sharing">
         <figure class="shot">
           <div class="screen">
             <picture>
@@ -157,6 +157,59 @@
           </div>
           <figcaption>Shared from Apple Maps.</figcaption>
         </figure>
+      </section>
+
+      <!-- The diagram: real text in a grid. Side by side on wide screens, one column on phones. -->
+      <figure class="flow" role="img" aria-label="You tell Dock where you’re going. Dock gets walking times from Apple Maps and open docks from Citi Bike’s feed, then shows one station and two backups.">
+        <div class="flow-box flow-you"><span class="flow-name">You</span><span class="flow-sub">A place in New York City</span></div>
+        <div class="flow-arrow flow-ask"><span>“Where to?”</span></div>
+        <div class="flow-box flow-apple"><span class="flow-name">Apple Maps</span><span class="flow-sub">Places and walking times</span></div>
+        <div class="flow-box flow-feed"><span class="flow-name">Citi Bike feed</span><span class="flow-sub">Stations and open docks</span></div>
+        <div class="flow-arrow flow-walks"><span>Walking times</span></div>
+        <div class="flow-arrow flow-docks"><span>Open docks, about every minute</span></div>
+        <div class="flow-box flow-dock"><span class="flow-name">Dock, on your phone</span><span class="flow-sub">Walk + penalty, lowest total wins</span></div>
+        <div class="flow-arrow flow-reply"><span>One station, two backups</span></div>
+        <div class="flow-box flow-answer"><span class="flow-name">Your answer</span></div>
+      </figure>
+
+      <section class="row-section">
+        <h2 class="label">Where the data comes from</h2>
+        <div class="rows">
+          <div class="small-prose">
+            <p>Citi Bike, which Lyft operates, publishes a free public feed: a file of station data that any app can read. It uses GBFS, a shared format for bike share data. One file lists each station’s name and location. Another lists its open docks. Dock matches them by station ID.</p>
+            <p>The feed updates about once a minute, and so does Dock while a result is open. Counts are usually a minute or two old, and Dock shows their age. <a href="https://citibikenyc.com/system-data">Citi Bike’s data page</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="row-section">
+        <h2 class="label">An example</h2>
+        <div class="rows">
+          <table class="penalty" style="margin-top: 6px">
+            <caption class="label">Added to the walk, on Balanced</caption>
+            <thead><tr><th scope="col">Open docks</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+            <tbody><tr><th scope="row">Minutes</th><td>+15</td><td>+11</td><td>+8</td><td>+5</td><td>+3</td><td>+1</td></tr></tbody>
+          </table>
+          <p class="small-prose example-note">These numbers are made up. The penalties are real.</p>
+          <table class="penalty example">
+            <thead><tr><th scope="col">Station</th><th scope="col">Walk</th><th scope="col">Open docks</th><th scope="col">Penalty</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>2 min</td><td>2</td><td>+11</td><td>13</td></tr>
+              <tr><th scope="row">B</th><td>3 min</td><td>4</td><td>+5</td><td>8</td></tr>
+              <tr class="is-winner"><th scope="row">C</th><td>4 min</td><td>12</td><td>0</td><td>4</td></tr>
+            </tbody>
+          </table>
+          <p class="small-prose example-note">C wins. It’s the longest walk, but the only one with plenty of room.</p>
+        </div>
+      </section>
+
+      <section class="row-section">
+        <h2 class="label">When something goes wrong</h2>
+        <div class="rows">
+          <div class="small-prose">
+            <p>With no signal, or if the feed is down, Dock keeps the last counts and marks them “Offline.” If nothing is saved, it says it can’t reach Citi Bike. If every station nearby is full, it says so and names the nearest.</p>
+          </div>
+        </div>
       </section>
 
       <section class="row-section">
@@ -359,7 +412,7 @@
         <div class="rows">
           <div class="features">
             <div class="feature"><span>Directions</span><span>Opens in Apple Maps, or in Google Maps or Citymapper if you have them.</span></div>
-            <div class="feature"><span>Private</span><span>No account and no analytics. Dock asks Apple Maps for places and walking times.</span></div>
+            <div class="feature"><span>Privacy</span><span>There’s no account, and Dock has no server. Apple Maps gets your searches and walking routes, plus your location if you allow it. Saved places and recents are stored on your phone.</span></div>
             <div class="feature"><span>Built with</span><span>SwiftUI, MapKit, WidgetKit, ActivityKit and StoreKit.</span></div>
           </div>
         </div>
@@ -392,6 +445,56 @@
             </figure>
           </div>
           <p class="small-prose" style="margin: 20px 0 0">A count of 24 open docks, and a check: there’s room.</p>
+        </div>
+      </section>
+
+      <section class="row-section">
+        <h2 class="label">Under the hood</h2>
+        <div class="rows">
+          <details class="more">
+            <summary>Sample feed data</summary>
+            <div class="more-body">
+              <p class="small-prose">From <code>station_information</code>:</p>
+              <pre tabindex="0"><code>{
+  "station_id": "1975518396279321266",
+  "name": "E 17 St &amp; Broadway",
+  "lat": 40.737006,
+  "lon": -73.990134
+}</code></pre>
+              <p class="small-prose">From <code>station_status</code>:</p>
+              <pre tabindex="0"><code>{
+  "station_id": "1975518396279321266",
+  "num_docks_available": 53,
+  "is_installed": 1,
+  "is_returning": 1
+}</code></pre>
+              <p class="note">Real data for one station, trimmed. The feed has more fields than Dock uses.</p>
+              <table class="penalty fields">
+                <thead><tr><th scope="col">Field</th><th scope="col">In plain English</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">station_id</th><td>The station’s ID. It’s in both files, and it’s how Dock matches them.</td></tr>
+                  <tr><th scope="row">name</th><td>The name shown in the app.</td></tr>
+                  <tr><th scope="row">lat, lon</th><td>Where the station is on the map.</td></tr>
+                  <tr><th scope="row">num_docks_available</th><td>How many docks are open.</td></tr>
+                  <tr><th scope="row">is_installed</th><td>1 means the station is in place.</td></tr>
+                  <tr><th scope="row">is_returning</th><td>1 means it accepts returned bikes. Dock skips a station unless both this and <code>is_installed</code> are 1.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="more">
+            <summary>For developers</summary>
+            <div class="more-body features">
+              <div class="feature"><span>Frameworks</span><span>SwiftUI, MapKit, CoreLocation, WidgetKit, ActivityKit, StoreKit. No third-party packages.</span></div>
+              <div class="feature"><span>Feed</span><span>GBFS 1.1, public, no key. The app calls it directly.<br>Index: <code>https://gbfs.citibikenyc.com/gbfs/gbfs.json</code><br>Stations: <code>https://gbfs.lyft.com/gbfs/1.1/bkn/en/station_information.json</code><br>Live counts: <code>https://gbfs.lyft.com/gbfs/1.1/bkn/en/station_status.json</code><br>Format: <a href="https://gbfs.org/documentation/reference/">gbfs.org</a></span></div>
+              <div class="feature"><span>Refresh</span><span>Live counts after the feed’s 60-second lifetime, while a screen is open. Station details once a day.</span></div>
+              <div class="feature"><span>Search</span><span><code>MKLocalSearchCompleter</code> and <code>MKLocalSearch</code>, limited to the five boroughs, then checked against a city boundary. The place must be within 1,200 m of a station.</span></div>
+              <div class="feature"><span>Walking times</span><span><code>MKDirections</code>, saved on the phone for up to 30 days. If Apple Maps is slow, Dock shows a straight-line estimate marked “~”.</span></div>
+              <div class="feature"><span>Ranking</span><span>The 8 nearest stations within 1,200 m. If none has 7 or more open docks, up to 10 more within 2,000 m that do. Totals within half a minute tie, and more docks wins. These are the default (Balanced) settings.</span></div>
+              <div class="feature"><span>Widgets</span><span>They download live counts themselves and ask iOS to refresh every 15 minutes. iOS decides the exact time. After 30 minutes without new counts, Lock Screen widgets show a dash.</span></div>
+              <div class="feature"><span>Live Activity</span><span>The app updates it every 60 seconds during a ride, using background location to keep running. It ends on arrival or after 60 minutes. There’s no push server.</span></div>
+            </div>
+          </details>
         </div>
       </section>
 
