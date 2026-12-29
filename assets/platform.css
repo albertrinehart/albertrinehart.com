@@ -1,0 +1,211 @@
+/* Platform page. Loaded only by /platform/, after styles.css, so none of this reaches other pages.
+   The header and footer keep the site's fonts; everything between them looks like the app. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #FFFFFF;
+  --fg: #000000;
+  --muted: #6E6E73;   /* Quiet text: captions, notes, small labels. */
+  --rule: #DCDCE1;
+  --big-gray: #8E8E93; /* Only for the gray words in the huge sentence. */
+  --edge: #D1D1D6;
+  --track: #EFEFF2;
+  --move: 0.42s cubic-bezier(0.333, 0, 0.667, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --fg: #FFFFFF;
+    --muted: #98989D;
+    --rule: #38383B;
+    --big-gray: #7C7C80;
+    --edge: #3A3A3C;
+    --track: #1C1C1E;
+  }
+}
+
+html, body { transition: none; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 200px;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 22px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.app :is(h1, h2, h3, p, dl, dd, figure) { margin: 0; }
+.app h1, .app h3 { font-size: 22px; font-weight: 600; line-height: 1.4; }
+.app h2 {
+  max-width: 14em;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 1.125;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.small { font-size: 17px; color: var(--muted); }
+.text { display: flex; flex-direction: column; gap: 22px; max-width: 620px; }
+.block { display: flex; flex-direction: column; gap: 56px; }
+
+/* Opening. The size is the app's: 56 px on a 402 px phone. On short screens it gives way so the
+   station's name is in view, and --fit (set by script) shrinks it where the system font is wider
+   than San Francisco. */
+.opening { display: flex; flex-direction: column; }
+.app .say {
+  --size: calc(min(13.93vw, max(52px, (100vh - 270px) / 9), 96px) * var(--fit, 1));
+  position: relative;
+  margin: 24px 0 0;
+  font-size: var(--size);
+  font-weight: 600;
+  line-height: 1.125;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+}
+.say .gray { color: var(--big-gray); }
+.say .words { display: block; }
+.say br { display: none; }
+/* Each thing that flips has its own window. Two solid copies pass through it. */
+.say .name { position: relative; display: block; height: 1.125em; margin: 0.04em 0 -0.04em; overflow: hidden; }
+.say .name > span { position: absolute; left: 0; top: -0.04em; }
+.say .dot {
+  position: relative;
+  display: inline-block;
+  width: 0.92em;
+  height: 0.92em;
+  margin: 0 0.01em;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  vertical-align: -0.108em;
+  letter-spacing: 0;
+}
+.say .dot > span { position: absolute; inset: 0; display: grid; place-items: center; }
+.say .dot b { font-size: 0.6em; font-weight: 700; line-height: 1; }
+.say .ruler { position: absolute; visibility: hidden; }
+
+/* Laptops, and anything else that's wider than it is tall: four long rows, with the station's name on
+   one of them. They start at the page's left edge and run almost to the edge of the screen. */
+@media (min-width: 640px) and (orientation: landscape) {
+  .app .say {
+    --room: calc(50vw + min(100vw - 80px, 1040px) / 2 - 40px);
+    --size: calc(min(var(--room) / 12, max(44px, (100vh - 370px) / 4.5), 160px) * var(--fit, 1));
+    width: var(--room);
+  }
+  .say .words { display: inline; }
+  .say br { display: inline; }
+  .say .name + .name { display: none; }
+  .opening .under { flex-direction: row; gap: 40px; }
+}
+
+.again {
+  align-self: flex-start;
+  flex: none;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 27px;
+  background: var(--fg);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.again[hidden] { display: none; }
+.again:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.under { display: flex; flex-direction: column; gap: 32px; margin-top: 32px; }
+.under > div { max-width: 480px; }
+.opening .status { margin-top: 8px; }
+
+/* The line runs the full width of the screen. The body clips it, so it never adds a scrollbar. */
+body { overflow-x: clip; }
+.track {
+  width: 100vw;
+  height: 68px;
+  margin: 28px 0 0 calc(50% - 50vw);
+  overflow: hidden;
+  background: var(--track);
+}
+.train {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 72%;
+  height: 100%;
+  padding-right: 26px;
+  border-radius: 0 34px 34px 0;
+}
+.train b { font-size: 34px; font-weight: 700; line-height: 1; }
+
+/* Pictures. Every phone is the same width, in the same column, so the page has one steady edge. */
+.media { display: grid; grid-template-columns: repeat(2, minmax(0, 268px)); gap: 32px 24px; align-items: start; }
+.shot { display: flex; flex-direction: column; gap: 10px; max-width: none; }
+.app .shot figcaption { font-family: inherit; font-size: 17px; line-height: 1.4; color: var(--muted); }
+.phone, .close-up { position: relative; overflow: hidden; }
+.phone { aspect-ratio: 720 / 1565; border: 1px solid var(--edge); border-radius: 12% / 5.52%; }
+.close-up { aspect-ratio: 1; }
+:is(.phone, .close-up) :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+:is(.phone, .close-up) video { position: absolute; inset: 0; }
+.play {
+  align-self: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  cursor: pointer;
+}
+.play[hidden] { display: none; }
+
+/* A paragraph and its pictures: side by side on wide screens, stacked on small ones. */
+.item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.items { display: flex; flex-direction: column; gap: 140px; }
+.item .text h3 + p { margin-top: -14px; }
+
+.views { grid-template-columns: repeat(2, minmax(0, 340px)); }
+.early { display: flex; flex-direction: column; gap: 32px; margin-top: 64px; }
+.early .media { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
+
+.big-icon img { display: block; width: min(320px, 100%); height: auto; }
+.looks { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 40px; }
+.looks figure { width: 120px; }
+.looks img { display: block; width: 120px; height: 120px; }
+.looks figcaption { margin-top: 10px; }
+
+/* The site’s footer link is short; give it a full tap target here. */
+.site-footer { align-items: center; }
+.site-footer a { display: flex; align-items: center; min-height: 44px; }
+
+.closing { display: flex; flex-direction: column; gap: 10px; }
+
+@media (min-width: 960px) {
+  .item { grid-template-columns: minmax(0, 1fr) 560px; gap: 64px; align-items: start; }
+}
+@media (max-width: 959px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .wrap { padding-left: 25px; padding-right: 25px; }
+  .app { gap: 120px; }
+  .block { gap: 40px; }
+  .items { gap: 88px; }
+  .media { gap: 28px 16px; }
+  /* A picture on its own gets more room than one of a pair. */
+  .media > :only-child { grid-column: 1 / -1; width: min(268px, 100%); }
+  .early .media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .looks { display: grid; grid-template-columns: repeat(2, 120px); }
+}
+@media (max-width: 480px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}

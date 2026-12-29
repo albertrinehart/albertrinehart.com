@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platform — Albert Rinehart</title>
+  <meta name="description" content="An iPhone app that shows when the next New York City subway train is coming. Designed and built by Albert Rinehart.">
+  <meta property="og:title" content="Platform — Albert Rinehart">
+  <meta property="og:description" content="An iPhone app that shows when the next New York City subway train is coming. Designed and built by Albert Rinehart.">
+  <meta property="og:url" content="https://albertrinehart.com/platform/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Albert Rinehart">
+  <meta property="og:image" content="https://albertrinehart.com/assets/platform/platform-icon-large-1024.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Platform’s icon: thick blue, orange and red lines crossing on black, with a white glass capsule on the orange line.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://albertrinehart.com/platform/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/platform.css">
+  <script src="/assets/platform.js" defer></script>
+  <!-- With no script to measure the font, leave room for wider ones. -->
+  <noscript><style>.app .say { --fit: 0.86; }</style></noscript>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="site-header">
+      <a class="wordmark" href="/">ALBERT RINEHART, <span class="italic">New York City.</span></a>
+      <a class="mono muted" href="/" style="font-size: 13px; text-decoration: none; min-height: 44px; display: flex; align-items: center">← All work</a>
+    </header>
+
+    <main class="app">
+      <section class="opening">
+        <p class="small">Project · 2026</p>
+        <h1>Platform</h1>
+        <!-- Screen readers get the plain sentence once, and never the wheel. It works with no script. -->
+        <p class="sr-only">You know where you’re going. You just need to know when the L will be at Bedford Av.</p>
+        <p class="say" aria-hidden="true">
+          <span class="words gray">You know</span>
+          <span class="words gray">where you’re</span>
+          <span class="words gray">going. <br>You just</span>
+          <span class="words gray">need to know</span><br>
+          <span class="words">when the <span class="dot"><span style="background: #7C858C; color: #FFF"><b>L</b></span></span></span>
+          <span class="words">will be at</span><br>
+          <span class="name"><span>Bedford Av.</span></span>
+          <span class="name"><span></span></span>
+        </p>
+        <!-- The app's thick line, on its side. The train in the sentence pulls in along it. -->
+        <div class="track" aria-hidden="true"><div class="train" style="background: #7C858C; color: #FFF"><b>L</b></div></div>
+        <div class="under">
+          <button type="button" class="again" hidden>Another train</button>
+          <div>
+            <p>An iPhone app that shows when the next New York City subway train is coming.</p>
+            <p class="status small">Work in Progress</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <div class="text">
+          <p>You’re walking to the station. You know the line, the stop and the direction. You just need to know when the train will be there, and other apps make you dig for it.</p>
+          <p>Albert built Platform to answer that one question. Open it, see when the train is coming, close it. The goal was a screen that can be read in about a second, with one hand, on the way down the stairs.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="views">
+        <h2 id="views">One answer, two ways to see it</h2>
+        <div class="text">
+          <p>The line shows time as distance. Your station is at the bottom, and each train is as far up the line as it is minutes away. For the first four minutes every minute is the same length, so a train that’s close looks close.</p>
+          <p>The sentence says it the way a New Yorker would, and fills the screen.</p>
+          <p>Both show the same trains at the same moment. The line comes first, and Settings switches between them.</p>
+        </div>
+        <div class="media views">
+          <figure class="shot">
+            <div class="phone">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-line-dark-360.jpg 360w, /assets/platform/platform-line-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 340px">
+                <img src="/assets/platform/platform-line-light-720.jpg" srcset="/assets/platform/platform-line-light-360.jpg 360w, /assets/platform/platform-line-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 340px" width="720" height="1565" loading="lazy" decoding="async"
+                     alt="Platform’s line view. A thick blue line runs up the screen from 59 St-Columbus Circle, with the A at the top and a very large 4 min beside it. Later uptown trains are marked further up the line.">
+              </picture>
+            </div>
+            <figcaption>The line</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-sentence-dark-360.jpg 360w, /assets/platform/platform-sentence-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 340px">
+                <img src="/assets/platform/platform-sentence-light-720.jpg" srcset="/assets/platform/platform-sentence-light-360.jpg 360w, /assets/platform/platform-sentence-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 340px" width="720" height="1565" loading="lazy" decoding="async"
+                     alt="Platform’s sentence view, in very large type: The uptown A arrives at 59 St-Columbus Circle in 4 minutes, then 9, then 20.">
+              </picture>
+            </div>
+            <figcaption>The sentence</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="items">
+          <div class="item">
+            <div class="text">
+              <h3>Uptown or downtown</h3>
+              <p>Tap the direction to turn around. The word rolls over like an old station sign, and the numbers count to the other platform’s times.</p>
+            </div>
+            <div class="media">
+              <figure class="shot">
+                <div class="phone" data-video="/assets/platform/platform-turn" data-name="Uptown or downtown">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-turn-dark-360.jpg 360w, /assets/platform/platform-turn-dark-720.jpg 720w" sizes="268px">
+                    <img src="/assets/platform/platform-turn-light-720.jpg" srcset="/assets/platform/platform-turn-light-360.jpg 360w, /assets/platform/platform-turn-light-720.jpg 720w" sizes="268px" width="720" height="1566" loading="lazy" decoding="async"
+                         alt="The sentence changes from uptown to downtown and back. Only the direction and the times move.">
+                  </picture>
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div class="item">
+            <div class="text">
+              <h3>One train or all of them</h3>
+              <p>Tap the letter to switch lines. Pick All to see every train on that platform in the order it comes, each with its own letter and color.</p>
+            </div>
+            <div class="media">
+              <figure class="shot">
+                <div class="phone">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-all-sentence-dark-360.jpg 360w, /assets/platform/platform-all-sentence-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                    <img src="/assets/platform/platform-all-sentence-light-720.jpg" srcset="/assets/platform/platform-all-sentence-light-360.jpg 360w, /assets/platform/platform-all-sentence-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1565" loading="lazy" decoding="async"
+                         alt="The next uptown train at 59 St-Columbus Circle is a B in 3 minutes, then an A in 4, then a D in 6.">
+                  </picture>
+                </div>
+                <figcaption>All trains, as a sentence</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="phone">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-letters-dark-360.jpg 360w, /assets/platform/platform-letters-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                    <img src="/assets/platform/platform-letters-light-720.jpg" srcset="/assets/platform/platform-letters-light-360.jpg 360w, /assets/platform/platform-letters-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1565" loading="lazy" decoding="async"
+                         alt="The letters A, C, B and D stacked up the line, above a gray All.">
+                  </picture>
+                </div>
+                <figcaption>Choosing a line</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="item">
+            <div class="text">
+              <h3>Pick a platform</h3>
+              <p>Many stations have more than one platform. Each group of trains sits in its own glass capsule, grouped the way the MTA groups them. Tap a capsule to see that platform’s trains.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="text">
+              <h3>Nearby and favorites</h3>
+              <p>The three closest stations are at the top, then the stations you’ve saved. Search is at the bottom. When you open the app within about a two-minute walk of a station, it opens on that one.</p>
+            </div>
+            <div class="media">
+              <figure class="shot">
+                <div class="phone" data-video="/assets/platform/platform-stations" data-name="Nearby and favorites">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-stations-dark-360.jpg 360w, /assets/platform/platform-stations-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                    <img src="/assets/platform/platform-stations-light-720.jpg" srcset="/assets/platform/platform-stations-light-360.jpg 360w, /assets/platform/platform-stations-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1566" loading="lazy" decoding="async"
+                         alt="The times slide down to show Stations underneath, with Nearby and Favorites, then slide back up.">
+                  </picture>
+                </div>
+              </figure>
+              <figure class="shot">
+                <div class="phone">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-search-dark-360.jpg 360w, /assets/platform/platform-search-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                    <img src="/assets/platform/platform-search-light-720.jpg" srcset="/assets/platform/platform-search-light-360.jpg 360w, /assets/platform/platform-search-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1565" loading="lazy" decoding="async"
+                         alt="Search results for “grand”, each station with its trains in glass capsules.">
+                  </picture>
+                </div>
+                <figcaption>Search</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="item">
+            <div class="text">
+              <h3>What’s live</h3>
+              <p>Two small arcs beside a time mean the MTA is following a real train. No arcs means the time is only from the timetable. Times more than a minute old are never shown as live: the line goes hollow, and the sentence says how long it’s been without a signal.</p>
+            </div>
+            <div class="media">
+              <figure class="shot">
+                <div class="close-up" data-video="/assets/platform/platform-arcs" data-name="What’s live">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-arcs-dark-360.jpg 360w, /assets/platform/platform-arcs-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                    <img src="/assets/platform/platform-arcs-light-720.jpg" srcset="/assets/platform/platform-arcs-light-360.jpg 360w, /assets/platform/platform-arcs-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="720" loading="lazy" decoding="async"
+                         alt="Close-up of a large number 4. Two blue arcs pulse from its top right corner.">
+                  </picture>
+                </div>
+              </figure>
+              <figure class="shot">
+                <div class="phone">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-old-line-dark-360.jpg 360w, /assets/platform/platform-old-line-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                    <img src="/assets/platform/platform-old-line-light-720.jpg" srcset="/assets/platform/platform-old-line-light-360.jpg 360w, /assets/platform/platform-old-line-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1565" loading="lazy" decoding="async"
+                         alt="The line view after 2 minutes with no signal. The line is an empty outline, and a gray 9:45 replaces the minutes.">
+                  </picture>
+                </div>
+                <figcaption>No signal</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="item">
+            <div class="text">
+              <h3>When service changes</h3>
+              <p>Trains get sent over other lines’ tracks. When that happens, the app shows the rerouted train in its place in the order, with its own letter and color.</p>
+              <p>Some trains stop before the end of the line. Platform calls each train what its sign says, so the name on the screen matches the name on the train.</p>
+            </div>
+            <div class="media">
+              <figure class="shot">
+                <div class="phone">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-rerouted-sentence-dark-360.jpg 360w, /assets/platform/platform-rerouted-sentence-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                    <img src="/assets/platform/platform-rerouted-sentence-light-720.jpg" srcset="/assets/platform/platform-rerouted-sentence-light-360.jpg 360w, /assets/platform/platform-rerouted-sentence-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1565" loading="lazy" decoding="async"
+                         alt="The uptown F arrives at Delancey St-Essex St in 4 minutes, then an A in 9, then an F in 15.">
+                  </picture>
+                </div>
+                <figcaption>A rerouted A among the F trains</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="phone">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-short-sentence-dark-360.jpg 360w, /assets/platform/platform-short-sentence-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                    <img src="/assets/platform/platform-short-sentence-light-720.jpg" srcset="/assets/platform/platform-short-sentence-light-360.jpg 360w, /assets/platform/platform-short-sentence-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1565" loading="lazy" decoding="async"
+                         alt="The Church Av-bound F arrives at 34 St-Herald Sq in 2 minutes. The downtown F arrives in 8 minutes, then 16.">
+                  </picture>
+                </div>
+                <figcaption>An F that ends at Church Av</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p class="small">Times in these pictures are samples. Most are trains the MTA listed on December 29, 2026.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="design">
+        <h2 id="design">Big type, empty space, and only the subway’s colors</h2>
+        <div class="item">
+          <div class="text">
+            <p>The answer is the largest thing on the screen. Everything else is gray, small or gone. The only color comes from the trains.</p>
+            <p>Things move, they don’t dissolve. A direction rolls like a station sign. Numbers count through every number in between.</p>
+            <p>Glass is only for things that float. A time is never on glass.</p>
+            <p>The words got the same care. Directions are written out ahead of time for 1,981 combinations of line, platform and direction. Station names match the MTA’s list, character for character.</p>
+          </div>
+          <div class="media">
+            <figure class="shot">
+              <div class="phone" data-video="/assets/platform/platform-minutes" data-name="Minutes ticking down">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-minutes-dark-360.jpg 360w, /assets/platform/platform-minutes-dark-720.jpg 720w" sizes="268px">
+                  <img src="/assets/platform/platform-minutes-light-720.jpg" srcset="/assets/platform/platform-minutes-light-360.jpg 360w, /assets/platform/platform-minutes-light-720.jpg 720w" sizes="268px" width="720" height="1566" loading="lazy" decoding="async"
+                       alt="The large number counts down one minute at a time while the later trains move closer along a purple line.">
+                </picture>
+              </div>
+              <figcaption>Minutes ticking down, sped up</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="early">
+          <div class="text">
+            <h3>Before this</h3>
+            <p>The first round was thrown out. It looked like a timetable. The second round tried four ideas: a number, a line, a watch and a sentence. The line and the sentence stayed, as two views of one app.</p>
+          </div>
+          <div class="media">
+            <figure class="shot">
+              <div class="phone">
+                <picture>
+                  <img src="/assets/platform/platform-early-number-720.jpg" srcset="/assets/platform/platform-early-number-360.jpg 360w, /assets/platform/platform-early-number-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), (max-width: 1120px) calc(25vw - 38px), 242px" width="720" height="1565" loading="lazy" decoding="async"
+                       alt="Early design: one very large number of minutes.">
+                </picture>
+              </div>
+              <figcaption>The number</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <picture>
+                  <img src="/assets/platform/platform-early-line-720.jpg" srcset="/assets/platform/platform-early-line-360.jpg 360w, /assets/platform/platform-early-line-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), (max-width: 1120px) calc(25vw - 38px), 242px" width="720" height="1565" loading="lazy" decoding="async"
+                       alt="Early design: trains as marks along a thick colored line.">
+                </picture>
+              </div>
+              <figcaption>The line, kept</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <picture>
+                  <img src="/assets/platform/platform-early-watch-720.jpg" srcset="/assets/platform/platform-early-watch-360.jpg 360w, /assets/platform/platform-early-watch-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), (max-width: 1120px) calc(25vw - 38px), 242px" width="720" height="1565" loading="lazy" decoding="async"
+                       alt="Early design: a round watch face showing the wait.">
+                </picture>
+              </div>
+              <figcaption>The watch</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <picture>
+                  <img src="/assets/platform/platform-early-sentence-720.jpg" srcset="/assets/platform/platform-early-sentence-360.jpg 360w, /assets/platform/platform-early-sentence-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), (max-width: 1120px) calc(25vw - 38px), 242px" width="720" height="1565" loading="lazy" decoding="async"
+                       alt="Early design: the next train written as one large sentence.">
+                </picture>
+              </div>
+              <figcaption>The sentence, kept</figcaption>
+            </figure>
+          </div>
+          <p class="small">Early designs, with the station changed.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="built">
+        <h2 id="built">How it’s built</h2>
+        <div class="text">
+          <p>The app is written in SwiftUI for iOS 26, with no outside code. It asks for new times every 20 seconds while it’s open.</p>
+          <p>It doesn’t ask the MTA directly, because the MTA’s terms don’t allow apps to read its servers. A small relay on Cloudflare sits in between. It reads the MTA’s live train feeds, keeps only the trains that stop at your station, and sends the app a short answer.</p>
+          <p>The relay is built to fit Cloudflare’s free plan, which allows 10 milliseconds of processing for each request, so it skips everything it doesn’t need. Each feed is fetched at most once every 20 seconds and shared.</p>
+          <p>Platform covers every stop on the MTA’s station list, 496 of them, on all 22 numbered and lettered lines, the three shuttles and the Staten Island Railway.</p>
+          <p>There are no accounts, no tracking and no ads. Your location, favorites and searches never leave your iPhone.</p>
+        </div>
+        <dl class="facts">
+          <div><dt class="small">Role</dt><dd>Product, design and development</dd></div>
+          <div><dt class="small">Platform</dt><dd>iPhone, iOS 26 or later</dd></div>
+          <div><dt class="small">Built with</dt><dd>SwiftUI, Cloudflare Workers, the MTA’s live feeds</dd></div>
+          <div><dt class="small">Status</dt><dd>Work in Progress</dd></div>
+        </dl>
+      </section>
+
+      <section class="block" aria-labelledby="left-out">
+        <h2 id="left-out">What was left out</h2>
+        <div class="item">
+          <div class="text">
+            <p>Platform has one job. There’s no map, no trip planner, no walking times, no accounts and no tabs. The only settings are which view you like and light or dark.</p>
+            <p>There are no widgets, because a widget can’t stay as current as the app.</p>
+            <p>And no train is hidden because it stops short. The app shows the next three going your way, each called what its sign says.</p>
+          </div>
+          <div class="media">
+            <figure class="shot">
+              <div class="phone">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-settings-dark-360.jpg 360w, /assets/platform/platform-settings-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                  <img src="/assets/platform/platform-settings-light-720.jpg" srcset="/assets/platform/platform-settings-light-360.jpg 360w, /assets/platform/platform-settings-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1565" loading="lazy" decoding="async"
+                       alt="Settings, with small live copies of the line and the sentence, Appearance set to System, Light or Dark, and Guide.">
+                </picture>
+              </div>
+              <figcaption>All of Settings</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="/assets/platform/platform-guide-dark-360.jpg 360w, /assets/platform/platform-guide-dark-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px">
+                  <img src="/assets/platform/platform-guide-light-720.jpg" srcset="/assets/platform/platform-guide-light-360.jpg 360w, /assets/platform/platform-guide-light-720.jpg 720w" sizes="(max-width: 640px) calc(50vw - 33px), 268px" width="720" height="1565" loading="lazy" decoding="async"
+                       alt="The Guide: seven lines that say what each symbol does, above small pictures of both views.">
+                </picture>
+              </div>
+              <figcaption>The Guide, on one page</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="icon">
+        <h2 id="icon">The icon</h2>
+        <div class="item">
+          <div class="text">
+            <p>The icon is 59 St-Columbus Circle, with its real lines. Red is the 1, 2 and 3. The straight blue line is the A and C, going uptown. The blue curve is the E, turning east just south of the station. Orange is the B and D, coming in from the east and turning uptown. It’s redrawn from scratch, with thick lines on black. A white glass capsule rides the orange line like a train pulling in. There are no letters and no name.</p>
+          </div>
+          <div>
+            <div class="big-icon"><img src="/assets/platform/platform-icon-large-640.png" srcset="/assets/platform/platform-icon-large-640.png 640w, /assets/platform/platform-icon-large-1024.png 1024w" sizes="320px" width="1024" height="1024" loading="lazy" decoding="async"
+                   alt="Platform’s icon: thick blue, orange and red lines crossing on black, with a white glass capsule on the orange line."></div>
+            <div class="looks">
+              <figure><img src="/assets/platform/platform-icon-light-240.png" width="240" height="240" loading="lazy" decoding="async" alt="The icon in light"><figcaption class="small">Light</figcaption></figure>
+              <figure><img src="/assets/platform/platform-icon-dark-240.png" width="240" height="240" loading="lazy" decoding="async" alt="The icon in dark"><figcaption class="small">Dark</figcaption></figure>
+              <figure><img src="/assets/platform/platform-icon-clear-240.png" width="240" height="240" loading="lazy" decoding="async" alt="The icon in clear"><figcaption class="small">Clear</figcaption></figure>
+              <figure><img src="/assets/platform/platform-icon-tinted-240.png" width="240" height="240" loading="lazy" decoding="async" alt="The icon in tinted"><figcaption class="small">Tinted</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="closing">
+        <p>Designed in New York City.</p>
+        <p class="small">Not affiliated with the MTA.</p>
+      </div>
+
+    </main>
+
+    <footer class="site-footer" style="padding-top: 24px; border-top: 1px solid var(--rule)">
+      <a href="/" style="text-decoration: none">← Back to albertrinehart.com</a><span>© 2026 Albert Rinehart</span>
+    </footer>
+  </div>
+</body>
+</html>
