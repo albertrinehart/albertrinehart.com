@@ -64,4 +64,15 @@
       update();
     }
   });
+
+  // On phones, pictures sit in rows that swipe. Safari waits to load a picture that's off to the side,
+  // so load a whole row once it's near the screen.
+  if (window.matchMedia('(max-width: 767px)').matches) {
+    const near = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      near.unobserve(entry.target);
+      entry.target.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+    }), { rootMargin: '600px 0px' });
+    document.querySelectorAll('.screens').forEach((row) => near.observe(row));
+  }
 })();

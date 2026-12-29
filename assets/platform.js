@@ -147,8 +147,10 @@
       frame = requestAnimationFrame(step);
     };
 
-    // Shrink the sentence if the longest row doesn't fit. Only needed where the system font is wider
-    // than San Francisco. Every name counts, so the size never changes from one to the next.
+    // Set the sentence to the width of the column. On phones the longest row fills it. On bigger screens
+    // it only shrinks, where the system font is wider than San Francisco. Every name counts, so the
+    // size never changes from one to the next.
+    const phone = window.matchMedia('(max-width: 767px)');
     const measure = () => {
       const fixed = wide.matches
         ? ['You know where you’re going.']
@@ -166,15 +168,25 @@
       ruler.remove();
       return ems;
     };
-    let widest = measure();
     const fit = () => {
+      const widest = measure();
+      const room = say.clientWidth - 1;
+      say.style.setProperty('--full', `${room / widest}px`); // Used on phones.
       say.style.setProperty('--fit', 1);
       const size = parseFloat(getComputedStyle(say).fontSize);
-      say.style.setProperty('--fit', Math.min(1, (say.clientWidth - 1) / (widest * size)));
+      if (!phone.matches) say.style.setProperty('--fit', Math.min(1, room / (widest * size)));
     };
-    fit();
-    window.addEventListener('resize', fit);
-    wide.addEventListener('change', () => { widest = measure(); fit(); if (!frame) write(0, now); });
+    // Safari can run this script before the stylesheets arrive, when any measurement is wrong. So measure
+    // again whenever the column's width changes, which it does when they arrive, and once all is loaded.
+    let width = 0;
+    const refit = () => { width = say.clientWidth; fit(); };
+    refit();
+    new ResizeObserver(() => { if (say.clientWidth !== width) refit(); }).observe(say);
+    window.addEventListener('load', refit);
+    window.addEventListener('resize', refit);
+    wide.addEventListener('change', () => { refit(); if (!frame) write(0, now); });
+    phone.addEventListener('change', refit);
+    if (document.fonts) document.fonts.ready.then(refit);
 
     const settle = () => {
       button.hidden = still.matches;
@@ -244,4 +256,15 @@
       update();
     }, { threshold: 0.25 }).observe(box);
   });
+
+  // On phones, pictures sit in rows that swipe. Safari waits to load a picture that's off to the side,
+  // so load a whole row once it's near the screen.
+  if (window.matchMedia('(max-width: 767px)').matches) {
+    const near = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      near.unobserve(entry.target);
+      entry.target.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+    }), { rootMargin: '600px 0px' });
+    document.querySelectorAll('.media').forEach((row) => near.observe(row));
+  }
 })();
