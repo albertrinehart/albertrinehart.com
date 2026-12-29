@@ -7,8 +7,11 @@ Personal site for Albert Rinehart. Plain HTML, CSS and JavaScript with no build 
 ```
 index.html                     Home: Read / Index views (click anywhere to toggle)
 dock/index.html                Dock project page
+platform/index.html            Platform project page
 assets/dock.js                 Dock page: hero light/dark switch and intro clip
-assets/styles.css              All styles
+assets/platform.css            Platform page styles, loaded only there (light and dark)
+assets/platform.js             Platform page: the flipping sentence and the videos
+assets/styles.css              All other styles
 assets/main.js                 Toggle + renders rides from data/rides.json
 assets/powered-by-strava.svg   Official Strava attribution logo (add it, see below)
 data/rides.json                Ride data, rewritten daily by the GitHub Action
@@ -28,6 +31,8 @@ Then open http://localhost:8000. (Opening index.html directly won't load the rid
 ## Placeholders to fill before launch
 
 - `dock/index.html`: when 1.1 is on the App Store, remove the “coming next” line under the App Store link. Media lives in `assets/dock/` as JPEG at 1x and 2x (`<name>-360`/`-720`; themes `-280`/`-560`; icons `-120`/`-240`) and the intro as H.264 MP4 (720×1566) with a JPEG poster. Every screen comes from the Dock 1.1 test build, with a 9:41 status bar. Files keep their names when they are replaced, so bump the `?v=` on the Dock page’s media, CSS and JS links when they change. (No AVIF: this Mac's `sips` writes AVIFs over 512 px that Chromium draws as blank.)
+
+- `platform/index.html`: when the app is on the App Store, change the two “Work in Progress” labels there and the one in `index.html`. Media lives in `assets/platform/`, in light and dark, as JPEG at `-360` and `-720` and H.264 MP4 at `-720`, each video with a poster of the same name. Every station in `assets/platform.js` is one that train really stops at, so check before adding any.
 
 ## Ride stats
 
