@@ -26,6 +26,9 @@
 
 html, body { transition: none; }
 
+/* One centered column for everything, a little wider than on other pages so the sentence can be big. */
+.wrap { max-width: 1280px; }
+
 .app {
   display: flex;
   flex-direction: column;
@@ -86,12 +89,10 @@ html, body { transition: none; }
 .say .ruler { position: absolute; visibility: hidden; }
 
 /* Laptops, and anything else that's wider than it is tall: four long rows, with the station's name on
-   one of them. They start at the page's left edge and run almost to the edge of the screen. */
+   one of them. The first row fills the column, from the header's left edge to its right edge. */
 @media (min-width: 640px) and (orientation: landscape) {
   .app .say {
-    --room: calc(50vw + min(100vw - 80px, 1040px) / 2 - 40px);
-    --size: calc(min(var(--room) / 12, max(44px, (100vh - 370px) / 4.5), 160px) * var(--fit, 1));
-    width: var(--room);
+    --size: calc(min(100vw - 80px, 1200px) / 12 * var(--fit, 1));
   }
   .say .words { display: inline; }
   .say br { display: inline; }
@@ -118,25 +119,17 @@ html, body { transition: none; }
 .under > div { max-width: 480px; }
 .opening .status { margin-top: 8px; }
 
-/* The line runs the full width of the screen. The body clips it, so it never adds a scrollbar. */
-body { overflow-x: clip; }
+/* The line is as wide as the column, with round ends like the app's. */
 .track {
-  width: 100vw;
   height: 68px;
-  margin: 28px 0 0 calc(50% - 50vw);
+  margin-top: 32px;
   overflow: hidden;
+  isolation: isolate;
+  border-radius: 34px;
   background: var(--track);
 }
-.train {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  width: 72%;
-  height: 100%;
-  padding-right: 26px;
-  border-radius: 0 34px 34px 0;
-}
-.train b { font-size: 34px; font-weight: 700; line-height: 1; }
+/* At rest the train fills the track. */
+.train { height: 100%; border-radius: 34px; }
 
 /* Pictures. Every phone is the same width, in the same column, so the page has one steady edge. */
 .media { display: grid; grid-template-columns: repeat(2, minmax(0, 268px)); gap: 32px 24px; align-items: start; }
