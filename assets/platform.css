@@ -63,6 +63,7 @@ html, body { transition: none; }
 }
 .say .gray { color: var(--big-gray); }
 .say .words { display: block; }
+.say br { display: none; }
 /* Each thing that flips has its own window. Two solid copies pass through it. */
 .say .name { position: relative; display: block; height: 1.125em; margin: 0.04em 0 -0.04em; overflow: hidden; }
 .say .name > span { position: absolute; left: 0; top: -0.04em; }
@@ -81,6 +82,19 @@ html, body { transition: none; }
 .say .dot > span { position: absolute; inset: 0; display: grid; place-items: center; }
 .say .dot b { font-size: 0.6em; font-weight: 700; line-height: 1; }
 .say .ruler { position: absolute; visibility: hidden; }
+
+/* Laptops, and anything else that's wider than it is tall: four long rows, with the station's name on
+   one of them. They start at the page's left edge and run almost to the edge of the screen. */
+@media (min-width: 640px) and (orientation: landscape) {
+  .app .say {
+    --room: calc(50vw + min(100vw - 80px, 1040px) / 2 - 40px);
+    --size: calc(min(var(--room) / 12, max(44px, (100vh - 330px) / 4.5), 160px) * var(--fit, 1));
+    width: var(--room);
+  }
+  .say .words { display: inline; }
+  .say br { display: inline; }
+  .say .name + .name { display: none; }
+}
 
 .again {
   align-self: flex-start;

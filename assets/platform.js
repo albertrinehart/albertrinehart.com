@@ -62,6 +62,10 @@
   const COUNT = Math.round(turned[STEPS]);
   const placeAt = (t) => (turned[Math.min(STEPS, Math.round(t * 1000))] * COUNT) / turned[STEPS];
 
+  // On a laptop the sentence is set in four long rows, with the name on one. Matches platform.css.
+  const wide = window.matchMedia('(min-width: 640px) and (orientation: landscape)');
+  const setRows = ([a, b]) => (wide.matches ? [a.endsWith('-') || !b ? a + b : `${a} ${b}`, ''] : [a, b]);
+
   const say = document.querySelector('.say');
   const button = document.querySelector('.again');
 
@@ -80,7 +84,7 @@
       dot.style.color = 'NQRW'.includes(line) ? '#000' : '#FFF';
       dot.firstElementChild.textContent = line;
       // A space keeps an empty row the height of a full one.
-      rows.forEach((row, i) => { windows[i + 1][side].textContent = row || '\u00a0'; });
+      setRows(rows).forEach((row, i) => { windows[i + 1][side].textContent = row || '\u00a0'; });
     };
     const slide = (part) => windows.forEach(([leaving, arriving]) => {
       leaving.style.transform = `translateY(${-100 * part}%)`;
@@ -128,18 +132,24 @@
 
     // Shrink the sentence if the longest row doesn't fit. Only needed where the system font is wider
     // than San Francisco. Every name counts, so the size never changes from one to the next.
-    const fixed = [...say.querySelectorAll('.words')].map((row) => row.textContent);
-    const ruler = document.createElement('span');
-    ruler.className = 'ruler';
-    say.append(ruler);
-    ruler.append(...[...fixed, ...PAIRS.flatMap((p) => p.rows)].map((text) => {
-      const line = document.createElement('span');
-      line.style.display = 'block';
-      line.textContent = text;
-      return line;
-    }));
-    const widest = ruler.offsetWidth / parseFloat(getComputedStyle(say).fontSize);
-    ruler.remove();
+    const measure = () => {
+      const fixed = wide.matches
+        ? ['You know where you’re going.']
+        : [...say.querySelectorAll('.words')].map((row) => row.textContent);
+      const ruler = document.createElement('span');
+      ruler.className = 'ruler';
+      say.append(ruler);
+      ruler.append(...[...fixed, ...PAIRS.flatMap((p) => setRows(p.rows))].map((text) => {
+        const line = document.createElement('span');
+        line.style.display = 'block';
+        line.textContent = text;
+        return line;
+      }));
+      const ems = ruler.offsetWidth / parseFloat(getComputedStyle(say).fontSize);
+      ruler.remove();
+      return ems;
+    };
+    let widest = measure();
     const fit = () => {
       say.style.setProperty('--fit', 1);
       const size = parseFloat(getComputedStyle(say).fontSize);
@@ -147,6 +157,7 @@
     };
     fit();
     window.addEventListener('resize', fit);
+    wide.addEventListener('change', () => { widest = measure(); fit(); if (!frame) write(0, now); });
 
     const settle = () => {
       button.hidden = still.matches;
