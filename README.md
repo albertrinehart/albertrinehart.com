@@ -27,7 +27,7 @@ Then open http://localhost:8000. (Opening index.html directly won't load the rid
 
 ## Placeholders to fill before launch
 
-- `dock/index.html`: a Get Dock link once there is one. Media lives in `assets/dock/` as JPEG at 1x and 2x (`<name>-360`/`-720`; themes `-280`/`-560`; icons `-120`/`-240`) and the intro as H.264 MP4 (720×1566) with a JPEG poster. Every screen comes from the Dock 1.1 test build, with a 9:41 status bar. Files keep their names when they are replaced, so bump the `?v=` on the Dock page’s media, CSS and JS links when they change. (No AVIF: this Mac's `sips` writes AVIFs over 512 px that Chromium draws as blank.)
+- `dock/index.html`: when 1.1 is on the App Store, remove the “coming next” line under the App Store link. Media lives in `assets/dock/` as JPEG at 1x and 2x (`<name>-360`/`-720`; themes `-280`/`-560`; icons `-120`/`-240`) and the intro as H.264 MP4 (720×1566) with a JPEG poster. Every screen comes from the Dock 1.1 test build, with a 9:41 status bar. Files keep their names when they are replaced, so bump the `?v=` on the Dock page’s media, CSS and JS links when they change. (No AVIF: this Mac's `sips` writes AVIFs over 512 px that Chromium draws as blank.)
 
 ## Ride stats
 
