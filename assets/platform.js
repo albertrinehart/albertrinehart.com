@@ -86,6 +86,19 @@
       // A space keeps an empty row the height of a full one.
       setRows(rows).forEach((row, i) => { windows[i + 1][side].textContent = row || '\u00a0'; });
     };
+    // The line under the sentence. Its color changes only while it's off screen, never at the wheel's
+    // speed, because a large area flashing that fast can cause seizures.
+    const train = document.querySelector('.train');
+    const drive = (from, to, easing) => train.animate(
+      [{ transform: `translateX(${from})` }, { transform: `translateX(${to})` }],
+      { duration: 1100, easing, fill: 'both' },
+    );
+    const paint = ({ line, color }) => {
+      train.style.background = color;
+      train.style.color = 'NQRW'.includes(line) ? '#000' : '#FFF';
+      train.firstElementChild.textContent = line;
+    };
+    const park = () => { train.getAnimations().forEach((a) => a.cancel()); paint(now); };
     const slide = (part) => windows.forEach(([leaving, arriving]) => {
       leaving.style.transform = `translateY(${-100 * part}%)`;
       arriving.style.transform = `translateY(${100 * (1 - part)}%)`;
@@ -114,11 +127,19 @@
       const list = route();
       const start = performance.now();
       let shown = -1;
-      const stop = (at) => { now = at; write(0, now); slide(0); frame = 0; };
+      let arriving = false;
+      drive('0', '140%', 'cubic-bezier(0.6, 0, 1, 1)');
+      const stop = (at) => { now = at; write(0, now); slide(0); park(); frame = 0; };
       const step = (time) => {
         const t = Math.max(0, (time - start) / 1000);
         if (still.matches) { landing = 0; stop(pair('L', 'Bedford Av.')); return; }
         if (t >= LENGTH) { stop(list[COUNT]); return; }
+        // The new train pulls in as the wheel slows, and both stop together.
+        if (!arriving && t >= LENGTH - 1.1) {
+          arriving = true;
+          paint(list[COUNT]);
+          drive('-101%', '0', 'cubic-bezier(0, 0, 0.3, 1)');
+        }
         const place = placeAt(t);
         const i = Math.min(COUNT - 1, Math.floor(place));
         if (i !== shown) { write(0, list[i]); write(1, list[i + 1]); shown = i; }
@@ -161,7 +182,7 @@
 
     const settle = () => {
       button.hidden = still.matches;
-      if (still.matches && !frame) { landing = 0; now = pair('L', 'Bedford Av.'); write(0, now); }
+      if (still.matches && !frame) { landing = 0; now = pair('L', 'Bedford Av.'); write(0, now); park(); }
     };
     settle();
     still.addEventListener('change', settle);
