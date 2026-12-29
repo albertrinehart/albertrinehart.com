@@ -383,6 +383,13 @@ body:not(.index) .view-index { display: none; }
 
 /* Dock: the answer under the problem, and the widgets and Live while riding sections. */
 .answer { display: flex; }
+.lead-screens { display: flex; flex-direction: column; gap: inherit; }
+@media (min-width: 720px) {
+  /* Three equal phones in a row. The light and dark switch sits under its pair, level with the caption. */
+  .lead-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .lead-screens .hero-screens { grid-column: span 2; flex-direction: column-reverse; gap: 0; }
+  .lead-screens .screens { display: grid; grid-template-columns: 1fr 1fr; }
+}
 .showcase-block { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .showcase-block > .label { margin: 0; }
 .showcase-caption { margin: 0 0 10px; max-width: 720px; min-width: 0; overflow-wrap: break-word; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.3; }

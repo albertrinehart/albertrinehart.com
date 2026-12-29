@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=1.1">
+  <link rel="stylesheet" href="/assets/styles.css?v=1.1-2">
   <script src="/assets/dock.js?v=1.1" defer></script>
 </head>
 <body>
@@ -50,47 +50,50 @@
         </div>
       </section>
 
-      <section class="answer" aria-label="The answer">
-        <figure class="shot">
-          <div class="screen">
-            <picture>
-              <img src="/assets/dock/via-carota-720.jpg?v=1.1" srcset="/assets/dock/via-carota-360.jpg?v=1.1 360w, /assets/dock/via-carota-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" loading="lazy" decoding="async"
-                   alt="Dock’s result for Via Carota: 7 Ave S &amp; Bleecker St, 12 open docks, a 3-minute walk. Also nearby: W 4 St &amp; 7 Ave S, a 2-minute walk with only 1 left, and Perry St &amp; Bleecker St, 15 docks, a 5-minute walk.">
-            </picture>
-          </div>
-          <figcaption>Dinner at Via Carota. The closest station has 1 dock left, so Dock sends you around the corner.</figcaption>
-        </figure>
-      </section>
-
-      <!-- Light by default. Tap a phone (or the label) to switch; dark spreads out in a circle from the Dock mark. -->
-      <div class="screens-block hero-screens">
-        <button type="button" class="label theme-toggle mode-toggle" aria-pressed="false" hidden><span class="mode-name" aria-live="polite">Light</span> · Tap to switch</button>
-        <section class="screens pair" aria-label="Home and Result screens">
-          <div class="screen">
-            <picture>
-              <img src="/assets/dock/home-light-720.jpg?v=1.1" srcset="/assets/dock/home-light-360.jpg?v=1.1 360w, /assets/dock/home-light-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async" fetchpriority="high"
-                   alt="Dock’s Home screen in light mode: a blue Dock logo and “Where are you riding?” Saved: Home, 14 open docks at Carroll St &amp; 6 Ave; Work, 47; Vital, 23; W 4th St Courts, 12. Recent: Via Carota, 12; Brooklyn Bridge Park, 20; Georgie’s, 14. A “Where to?” field and a location button sit at the bottom.">
-            </picture>
-            <div class="dark-layer" aria-hidden="true">
+      <!-- Side by side on wide screens, stacked on phones. -->
+      <div class="lead-screens">
+        <section class="answer" aria-label="The answer">
+          <figure class="shot">
+            <div class="screen">
               <picture>
-                <img src="/assets/dock/home-dark-720.jpg?v=1.1" srcset="/assets/dock/home-dark-360.jpg?v=1.1 360w, /assets/dock/home-dark-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
-                     alt="The same Home screen in dark mode: white text on near-black cards, with blue count pins.">
+                <img src="/assets/dock/via-carota-720.jpg?v=1.1" srcset="/assets/dock/via-carota-360.jpg?v=1.1 360w, /assets/dock/via-carota-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" loading="lazy" decoding="async"
+                     alt="Dock’s result for Via Carota: 7 Ave S &amp; Bleecker St, 12 open docks, a 3-minute walk. Also nearby: W 4 St &amp; 7 Ave S, a 2-minute walk with only 1 left, and Perry St &amp; Bleecker St, 15 docks, a 5-minute walk.">
               </picture>
             </div>
-          </div>
-          <div class="screen">
-            <picture>
-              <img src="/assets/dock/result-light-720.jpg?v=1.1" srcset="/assets/dock/result-light-360.jpg?v=1.1 360w, /assets/dock/result-light-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
-                   alt="Dock’s result for Brooklyn Bridge Park in light mode: Old Fulton St, 20 open docks, a 4-minute walk, with a Get directions button. Also nearby: Columbia Heights &amp; Cranberry St, a 3-minute walk with only 2 left, and Dock St &amp; Front St, 16 docks, a 6-minute walk.">
-            </picture>
-            <div class="dark-layer" aria-hidden="true">
-              <picture>
-                <img src="/assets/dock/result-dark-720.jpg?v=1.1" srcset="/assets/dock/result-dark-360.jpg?v=1.1 360w, /assets/dock/result-dark-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
-                     alt="The same Brooklyn Bridge Park result in dark mode: Old Fulton St with 20 open docks, and Columbia Heights &amp; Cranberry St on an amber pin with only 2 left.">
-              </picture>
-            </div>
-          </div>
+            <figcaption>Dinner at Via Carota. The closest station has 1 dock left, so Dock sends you around the corner.</figcaption>
+          </figure>
         </section>
+
+        <!-- Light by default. Tap a phone (or the label) to switch; dark spreads out in a circle from the Dock mark. -->
+        <div class="screens-block hero-screens">
+          <button type="button" class="label theme-toggle mode-toggle" aria-pressed="false" hidden><span class="mode-name" aria-live="polite">Light</span> · Tap to switch</button>
+          <section class="screens pair" aria-label="Home and Result screens">
+            <div class="screen">
+              <picture>
+                <img src="/assets/dock/home-light-720.jpg?v=1.1" srcset="/assets/dock/home-light-360.jpg?v=1.1 360w, /assets/dock/home-light-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async" fetchpriority="high"
+                     alt="Dock’s Home screen in light mode: a blue Dock logo and “Where are you riding?” Saved: Home, 14 open docks at Carroll St &amp; 6 Ave; Work, 47; Vital, 23; W 4th St Courts, 12. Recent: Via Carota, 12; Brooklyn Bridge Park, 20; Georgie’s, 14. A “Where to?” field and a location button sit at the bottom.">
+              </picture>
+              <div class="dark-layer" aria-hidden="true">
+                <picture>
+                  <img src="/assets/dock/home-dark-720.jpg?v=1.1" srcset="/assets/dock/home-dark-360.jpg?v=1.1 360w, /assets/dock/home-dark-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
+                       alt="The same Home screen in dark mode: white text on near-black cards, with blue count pins.">
+                </picture>
+              </div>
+            </div>
+            <div class="screen">
+              <picture>
+                <img src="/assets/dock/result-light-720.jpg?v=1.1" srcset="/assets/dock/result-light-360.jpg?v=1.1 360w, /assets/dock/result-light-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
+                     alt="Dock’s result for Brooklyn Bridge Park in light mode: Old Fulton St, 20 open docks, a 4-minute walk, with a Get directions button. Also nearby: Columbia Heights &amp; Cranberry St, a 3-minute walk with only 2 left, and Dock St &amp; Front St, 16 docks, a 6-minute walk.">
+              </picture>
+              <div class="dark-layer" aria-hidden="true">
+                <picture>
+                  <img src="/assets/dock/result-dark-720.jpg?v=1.1" srcset="/assets/dock/result-dark-360.jpg?v=1.1 360w, /assets/dock/result-dark-720.jpg?v=1.1 720w" sizes="(max-width: 640px) calc(100vw - 40px), 340px" width="720" height="1565" decoding="async"
+                       alt="The same Brooklyn Bridge Park result in dark mode: Old Fulton St with 20 open docks, and Columbia Heights &amp; Cranberry St on an amber pin with only 2 left.">
+                </picture>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
 
       <section class="overview" aria-label="Overview">
@@ -424,21 +427,21 @@
           <div class="icons">
             <figure>
               <picture>
-                <img src="/assets/dock/icon-any-120.jpg?v=1.1" srcset="/assets/dock/icon-any-120.jpg?v=1.1 1x, /assets/dock/icon-any-240.jpg?v=1.1 2x" width="120" height="120" loading="lazy" decoding="async"
+                <img src="/assets/dock/icon-any-120.jpg?v=1.1-icon2" srcset="/assets/dock/icon-any-120.jpg?v=1.1-icon2 1x, /assets/dock/icon-any-240.jpg?v=1.1-icon2 2x" width="120" height="120" loading="lazy" decoding="async"
                      alt="Dock’s light app icon: a blue square with a white pill reading 24, a white bike in a navy circle, and a green check.">
               </picture>
               <figcaption>Light</figcaption>
             </figure>
             <figure>
               <picture>
-                <img src="/assets/dock/icon-dark-120.jpg?v=1.1" srcset="/assets/dock/icon-dark-120.jpg?v=1.1 1x, /assets/dock/icon-dark-240.jpg?v=1.1 2x" width="120" height="120" loading="lazy" decoding="async"
+                <img src="/assets/dock/icon-dark-120.jpg?v=1.1-icon2" srcset="/assets/dock/icon-dark-120.jpg?v=1.1-icon2 1x, /assets/dock/icon-dark-240.jpg?v=1.1-icon2 2x" width="120" height="120" loading="lazy" decoding="async"
                      alt="Dock’s dark app icon: the bike, 24, and a check on a near-black square.">
               </picture>
               <figcaption>Dark</figcaption>
             </figure>
             <figure>
               <picture>
-                <img src="/assets/dock/icon-tinted-120.jpg?v=1.1" srcset="/assets/dock/icon-tinted-120.jpg?v=1.1 1x, /assets/dock/icon-tinted-240.jpg?v=1.1 2x" width="120" height="120" loading="lazy" decoding="async"
+                <img src="/assets/dock/icon-tinted-120.jpg?v=1.1-icon2" srcset="/assets/dock/icon-tinted-120.jpg?v=1.1-icon2 1x, /assets/dock/icon-tinted-240.jpg?v=1.1-icon2 2x" width="120" height="120" loading="lazy" decoding="async"
                      alt="Dock’s tinted app icon: the bike, 24, and a check in a muted blue on a dark square.">
               </picture>
               <figcaption>Tinted</figcaption>
