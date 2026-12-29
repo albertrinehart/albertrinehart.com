@@ -93,11 +93,7 @@
       [{ transform: `translateX(${from})` }, { transform: `translateX(${to})` }],
       { duration: 1100, easing, fill: 'both' },
     );
-    const paint = ({ line, color }) => {
-      train.style.background = color;
-      train.style.color = 'NQRW'.includes(line) ? '#000' : '#FFF';
-      train.firstElementChild.textContent = line;
-    };
+    const paint = ({ color }) => { train.style.background = color; };
     const park = () => { train.getAnimations().forEach((a) => a.cancel()); paint(now); };
     const slide = (part) => windows.forEach(([leaving, arriving]) => {
       leaving.style.transform = `translateY(${-100 * part}%)`;
@@ -128,7 +124,7 @@
       const start = performance.now();
       let shown = -1;
       let arriving = false;
-      drive('0', '140%', 'cubic-bezier(0.6, 0, 1, 1)');
+      drive('0', '101%', 'cubic-bezier(0.6, 0, 1, 1)');
       const stop = (at) => { now = at; write(0, now); slide(0); park(); frame = 0; };
       const step = (time) => {
         const t = Math.max(0, (time - start) / 1000);
