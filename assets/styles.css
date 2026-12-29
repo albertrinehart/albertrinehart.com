@@ -483,3 +483,59 @@ body:not(.index) .view-index { display: none; }
 .more pre code, .fields code { font-size: inherit; }
 .fields { line-height: 1.5; }
 .fields th, .fields td { vertical-align: top; }
+
+/* Phones and small tablets, on every page. Nothing here reaches 768px and up. */
+@media (max-width: 767px) {
+  :root { --side: max(24px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .wrap {
+    gap: 40px;
+    padding: 12px var(--side) max(40px, env(safe-area-inset-bottom));
+  }
+
+  /* The name and the city share one line. If they ever can't, the city moves down whole. */
+  .site-header { gap: 0 16px; }
+  .wordmark { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.25em; min-height: 44px; font-size: min((100vw - 2 * var(--side)) / 16.3, 30px); }
+  .wordmark .italic { white-space: nowrap; }
+
+  .label, .stat-label, .attribution, .site-footer, .step, .note, .flow-sub, .flow-arrow,
+  .shot figcaption, .icons figcaption { font-size: 13px; }
+  .penalty { font-size: 14px; }
+
+  /* Full-size tap targets. Padding on a link inside a sentence doesn't move the text around it. */
+  .blurb a, .site-email a, .project-status a, .small-prose a, .more a, .row a, .inline-links a { padding-block: 12px; }
+  .view-on-strava { padding-block: 14px; }
+  .site-email a, .inline-links a { display: inline-block; }
+  .rows.inline-links { flex-direction: row; margin-block: -12px; }
+  .site-email { margin-block: -12px; }
+  .site-footer { align-items: center; }
+  .site-footer a { display: flex; align-items: center; min-height: 44px; }
+
+  .blurb { gap: 24px; }
+  .index-main { gap: 40px; font-size: 19px; }
+  .stats { gap: 20px 32px; }
+  .ride, .row { gap: 6px 24px; }
+
+  /* Dock */
+  .dock-main { gap: 48px; }
+  .project-hero { gap: 16px; }
+  .overview { gap: 16px 32px; }
+  .features { font-size: 19px; }
+  .sub-label { margin-top: 28px; }
+
+  /* A swipeable row, with the next screen peeking in. It runs to the edges of the screen. */
+  .screens, .screens.pair, .screens.themes {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: var(--side);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--side);
+    scrollbar-width: none;
+  }
+  .screens::-webkit-scrollbar { display: none; }
+  .screens > .shot, .screens > .screen { flex: none; width: min(76vw, 300px); scroll-snap-align: start; }
+  .answer .shot { flex: none; width: min(100%, 300px); }
+}
